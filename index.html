@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياقة PRO - السياسات والشروط</title>
+    <style>
+        :root { --bg: #0f172a; --surface: #1e293b; --border: #334155; --text: #f1f5f9; --text2: #94a3b8; --accent: #818cf8; --blue: #3b82f6; --cyan: #06b6d4; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { max-width: 480px; width: 100%; padding: 24px; text-align: center; }
+        .logo { font-size: 64px; margin-bottom: 20px; }
+        h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .subtitle { color: var(--text2); font-size: 15px; margin-bottom: 40px; }
+        .cards { display: flex; flex-direction: column; gap: 16px; }
+        .card-link {
+            display: flex; align-items: center; gap: 16px; padding: 20px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            text-decoration: none; color: var(--text); transition: all 0.2s;
+        }
+        .card-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        .card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .card-icon.purple { background: rgba(99,102,241,0.15); }
+        .card-icon.cyan { background: rgba(6,182,212,0.15); }
+        .card-title { font-size: 16px; font-weight: 700; }
+        .card-desc { font-size: 13px; color: var(--text2); margin-top: 2px; }
+        .footer { margin-top: 48px; color: var(--text2); font-size: 12px; }
+        .footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo">&#128663;</div>
+    <h1>سياقة PRO</h1>
+    <p class="subtitle">تطبيق تعليم السياقة في المغرب</p>
+
+    <div class="cards">
+        <a href="privacy.html" class="card-link">
+            <div class="card-icon purple">&#128737;</div>
+            <div>
+                <div class="card-title">سياسة الخصوصية</div>
+                <div class="card-desc">كيف نجمع ونحمي بياناتك الشخصية</div>
+            </div>
+        </a>
+        <a href="terms.html" class="card-link">
+            <div class="card-icon cyan">&#9878;</div>
+            <div>
+                <div class="card-title">شروط الاستخدام</div>
+                <div class="card-desc">القواعد والشروط المنظمة لاستخدام التطبيق</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 <strong>ArtSahir</strong></p>
+        <p style="margin-top:6px"><a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a></p>
+    </div>
+</div>
+</body>
+</html>

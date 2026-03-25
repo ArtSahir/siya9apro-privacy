@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروط الاستخدام - سياقة PRO</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --card: #1e293b;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --accent: #06b6d4;
+            --accent2: #0ea5e9;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --amber: #f59e0b;
+            --radius: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Arabic', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 24px 16px 60px; }
+
+        .nav-bar {
+            display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap;
+        }
+        .nav-bar a {
+            padding: 8px 18px; border-radius: 10px; background: var(--surface);
+            color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 600;
+            border: 1px solid var(--border); transition: all 0.2s;
+        }
+        .nav-bar a:hover, .nav-bar a.active {
+            background: var(--accent2); color: white; border-color: var(--accent2);
+        }
+
+        .header { text-align: center; padding: 48px 0 32px; }
+        .header-icon {
+            width: 72px; height: 72px; background: rgba(14,165,233,0.15);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px; font-size: 32px;
+        }
+        .header h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+        .header .subtitle { color: var(--text2); font-size: 14px; }
+        .header .updated {
+            display: inline-block; margin-top: 12px; padding: 4px 14px;
+            background: rgba(14,165,233,0.12); border-radius: 20px;
+            color: var(--accent); font-size: 12px; font-weight: 600;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(6,182,212,0.08));
+            border: 1px solid rgba(14,165,233,0.2); border-radius: var(--radius);
+            padding: 24px; margin-bottom: 24px; font-size: 14px; color: var(--text2);
+        }
+
+        .section { margin-bottom: 20px; }
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .section-num {
+            width: 32px; height: 32px; background: rgba(14,165,233,0.15);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--accent); font-weight: 800; font-size: 14px; flex-shrink: 0;
+        }
+        .section-title { font-size: 18px; font-weight: 700; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px; margin-bottom: 12px;
+        }
+        .card p { color: var(--text2); font-size: 14px; margin-bottom: 8px; }
+        .card p:last-child { margin-bottom: 0; }
+
+        .bullet-list { list-style: none; padding: 0; margin: 8px 0; }
+        .bullet-list li {
+            padding: 5px 0; padding-right: 20px; position: relative;
+            color: var(--text2); font-size: 14px;
+        }
+        .bullet-list li::before {
+            content: ''; position: absolute; right: 4px; top: 13px;
+            width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+        }
+
+        .highlight-box {
+            background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 12px; padding: 16px; margin: 12px 0;
+        }
+        .highlight-box p { color: var(--amber); font-weight: 600; }
+
+        .contact-box {
+            background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2);
+            border-radius: 12px; padding: 16px; margin-top: 12px;
+        }
+        .contact-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+        .contact-row .icon { font-size: 18px; }
+        .contact-row a { color: var(--blue); text-decoration: none; font-weight: 600; font-size: 14px; }
+        .contact-row a:hover { text-decoration: underline; }
+
+        .footer {
+            text-align: center; padding: 32px 0 16px; color: var(--text2);
+            font-size: 12px; border-top: 1px solid var(--border); margin-top: 24px;
+        }
+        .footer a { color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .container { padding: 16px 12px 48px; }
+            .header { padding: 32px 0 24px; }
+            .header h1 { font-size: 24px; }
+            .card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="nav-bar">
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="terms.html" class="active">شروط الاستخدام</a>
+    </div>
+
+    <div class="header">
+        <div class="header-icon">&#9878;</div>
+        <h1>شروط الاستخدام</h1>
+        <p class="subtitle">تطبيق سياقة PRO لتعليم السياقة في المغرب</p>
+        <span class="updated">آخر تحديث: 25 مارس 2026</span>
+    </div>
+
+    <div class="intro-card">
+        مرحباً بك في تطبيق <strong>سياقة PRO</strong>. باستخدامك لهذا التطبيق، فإنك توافق على الالتزام بشروط الاستخدام التالية.
+        يرجى قراءتها بعناية قبل استخدام التطبيق. إذا كنت لا توافق على هذه الشروط، يُرجى عدم استخدام التطبيق.
+    </div>
+
+    <!-- 1 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <div class="section-title">وصف الخدمة</div>
+        </div>
+        <div class="card">
+            <p><strong>سياقة PRO</strong> هو تطبيق تعليمي مُصمم لمساعدة المستخدمين في التحضير لامتحان رخصة السياقة في المغرب (صنف B). يوفر التطبيق:</p>
+            <ul class="bullet-list">
+                <li>امتحانات تدريبية بنظام السلاسل ومستويات التقدم</li>
+                <li>دروس نظرية في قانون السير والتشوير الطرقي</li>
+                <li>محاكي قيادة تفاعلي (5 سيناريوهات)</li>
+                <li>مدرب ذكي بالذكاء الاصطناعي (Google Gemini)</li>
+                <li>تحديات جماعية وامتحان جماعي يومي</li>
+                <li>دروس فيديو من قاعدة البيانات</li>
+            </ul>
+            <div class="highlight-box">
+                <p>&#9888; التطبيق أداة تعليمية مساعدة وليس بديلاً عن التعليم الرسمي في مدارس تعليم السياقة المعتمدة. لا نضمن نجاحك في الامتحان الرسمي بناءً على استخدام التطبيق وحده.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <div class="section-title">حساب المستخدم</div>
+        </div>
+        <div class="card">
+            <ul class="bullet-list">
+                <li>يمكنك إنشاء حساب باستخدام بريدك الإلكتروني وكلمة مرور أو حساب Google</li>
+                <li>أنت مسؤول عن الحفاظ على سرية بيانات حسابك وعدم مشاركتها</li>
+                <li>يجب أن تكون المعلومات المقدمة عند التسجيل دقيقة وصحيحة</li>
+                <li>يجب أن يكون عمرك <strong>13 عاماً على الأقل</strong> لاستخدام التطبيق</li>
+                <li>يحق لنا تعليق أو حذف الحسابات التي تنتهك هذه الشروط دون إشعار مسبق</li>
+                <li>يمكنك حذف حسابك في أي وقت من صفحة الملف الشخصي</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-title">الاستخدام المقبول</div>
+        </div>
+        <div class="card">
+            <p>عند استخدام التطبيق، توافق على عدم:</p>
+            <ul class="bullet-list">
+                <li>استخدام التطبيق لأي غرض غير قانوني أو محظور</li>
+                <li>محاولة الوصول غير المصرح به إلى خوادمنا أو بيانات المستخدمين الآخرين</li>
+                <li>التلاعب بنتائج التحديات أو الامتحانات الجماعية بأي وسيلة</li>
+                <li>انتحال شخصية مستخدم آخر أو تقديم معلومات مضللة</li>
+                <li>استخدام أدوات آلية (bots) أو برامج نصية للتفاعل مع التطبيق</li>
+                <li>نسخ أو توزيع أو بيع محتوى التطبيق دون إذن كتابي</li>
+                <li>إرسال محتوى مسيء أو عنيف أو غير لائق عبر المدرب الذكي</li>
+                <li>محاولة فك تشفير أو عكس هندسة التطبيق</li>
+                <li>التحايل على أنظمة الإعلانات أو النقر المتكرر على الإعلانات</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">4</div>
+            <div class="section-title">المحتوى التعليمي والملكية الفكرية</div>
+        </div>
+        <div class="card">
+            <p>جميع المحتوى التعليمي في التطبيق — بما في ذلك الأسئلة، الدروس، الصور، الفيديوهات، العلامات المرورية، والرسوم التوضيحية — محمي بحقوق الملكية الفكرية ومملوك لـ <strong>ArtSahir</strong> أو مرخص لنا من أصحابه.</p>
+            <ul class="bullet-list">
+                <li>يُسمح لك باستخدام المحتوى لأغراض التعلم الشخصي فقط</li>
+                <li>يُحظر إعادة نشر أو توزيع أو بيع أي جزء من المحتوى</li>
+                <li>يُحظر استخدام المحتوى في تطبيقات أو مواقع أخرى</li>
+            </ul>
+            <p>نسعى لتقديم محتوى دقيق ومحدث يتوافق مع قانون السير المغربي، لكننا لا نضمن خلو المحتوى من الأخطاء. في حال التعارض مع المصادر الرسمية، <strong>تُعتمد المصادر الرسمية دائماً</strong>.</p>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">5</div>
+            <div class="section-title">المدرب الذكي (AI Tutor)</div>
+        </div>
+        <div class="card">
+            <p>المدرب الذكي يعتمد على تقنية الذكاء الاصطناعي من <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener" style="color:var(--blue)">Google Gemini</a>. يرجى الانتباه إلى أن:</p>
+            <ul class="bullet-list">
+                <li>إجابات المدرب الذكي استرشادية وقد لا تكون دقيقة أو كاملة دائماً</li>
+                <li>لا يُعتبر المدرب الذكي بديلاً عن المدرب البشري المعتمد</li>
+                <li>لا تشارك معلومات شخصية حساسة (كلمات مرور، أرقام بطاقات) في المحادثات</li>
+                <li>المحادثات لا تُخزن بعد إغلاق الجلسة</li>
+                <li>نحتفظ بحق تعديل أو تقييد أو إيقاف خدمة المدرب الذكي في أي وقت</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">6</div>
+            <div class="section-title">الإعلانات</div>
+        </div>
+        <div class="card">
+            <p>التطبيق مجاني ويتم تمويله من خلال عرض الإعلانات عبر <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--blue)">Google AdMob</a>. باستخدامك للتطبيق:</p>
+            <ul class="bullet-list">
+                <li>توافق على عرض الإعلانات أثناء استخدام التطبيق</li>
+                <li>يمكنك إدارة تفضيلات الإعلانات المخصصة من إعدادات التطبيق</li>
+                <li>لا تتحايل على نظام الإعلانات أو تنقر عليها بشكل متكرر ومتعمد</li>
+                <li>قد يتم عرض إعلانات مخصصة بناءً على موافقتك (GDPR)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">7</div>
+            <div class="section-title">التحديات والامتحانات الجماعية</div>
+        </div>
+        <div class="card">
+            <ul class="bullet-list">
+                <li>المشاركة في التحديات والامتحانات الجماعية تتطلب اتصالاً بالإنترنت</li>
+                <li>اسمك ومدينتك ونتائجك ستكون مرئية للمشاركين الآخرين</li>
+                <li>يمكنك تفعيل خيار الملف الشخصي الخاص لإخفاء بياناتك</li>
+                <li>نحتفظ بحق إزالة النتائج المشبوهة أو الناتجة عن الغش</li>
+                <li>لا نتحمل مسؤولية انقطاع الاتصال أثناء التحدي</li>
+                <li>يجب احترام المشاركين الآخرين وعدم استخدام أسماء مسيئة</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">8</div>
+            <div class="section-title">محاكي القيادة</div>
+        </div>
+        <div class="card">
+            <p>محاكي القيادة في التطبيق هو أداة تعليمية مبسطة وليس محاكاة واقعية.</p>
+            <ul class="bullet-list">
+                <li>المحاكي لا يمثل ظروف القيادة الحقيقية بدقة</li>
+                <li>لا يُعتبر بديلاً عن التدريب العملي مع مدرب معتمد</li>
+                <li>النتائج في المحاكي لا تعكس قدرتك الفعلية على القيادة</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">9</div>
+            <div class="section-title">إخلاء المسؤولية</div>
+        </div>
+        <div class="card">
+            <p>يُقدم التطبيق <strong>"كما هو"</strong> و<strong>"حسب التوفر"</strong> دون ضمانات من أي نوع، صريحة أو ضمنية. لا نضمن:</p>
+            <ul class="bullet-list">
+                <li>توفر الخدمة بشكل مستمر أو خالٍ من الأخطاء التقنية</li>
+                <li>دقة أو اكتمال المحتوى التعليمي بنسبة 100%</li>
+                <li>نجاحك في امتحان رخصة السياقة الرسمي</li>
+                <li>توافق محاكي القيادة مع ظروف القيادة الحقيقية</li>
+                <li>دقة إجابات المدرب الذكي في جميع الحالات</li>
+                <li>عدم فقدان البيانات بسبب أعطال تقنية</li>
+            </ul>
+            <div class="highlight-box">
+                <p>&#9888; لن نتحمل المسؤولية عن أي أضرار مباشرة أو غير مباشرة أو عرضية أو تبعية ناتجة عن استخدام التطبيق أو عدم القدرة على استخدامه.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">10</div>
+            <div class="section-title">التعديلات على الشروط</div>
+        </div>
+        <div class="card">
+            <p>نحتفظ بحق تعديل هذه الشروط في أي وقت. سنُعلمك بأي تغييرات جوهرية عبر إشعار داخل التطبيق أو عبر البريد الإلكتروني.</p>
+            <p>استمرارك في استخدام التطبيق بعد نشر التعديلات يُعتبر موافقة ضمنية على الشروط المحدثة. ننصحك بمراجعة هذه الصفحة بشكل دوري.</p>
+        </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">11</div>
+            <div class="section-title">إنهاء الاستخدام</div>
+        </div>
+        <div class="card">
+            <ul class="bullet-list">
+                <li>يمكنك التوقف عن استخدام التطبيق وحذف حسابك في أي وقت</li>
+                <li>نحتفظ بحق إيقاف أو تعليق حسابك في حالة انتهاك هذه الشروط</li>
+                <li>عند حذف حسابك، ستُحذف جميع بياناتك الشخصية وفقاً لسياسة الخصوصية</li>
+                <li>نحتفظ بحق إيقاف التطبيق أو أي من خدماته في أي وقت مع إشعار مسبق معقول</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">12</div>
+            <div class="section-title">القانون المعمول به</div>
+        </div>
+        <div class="card">
+            <p>تخضع هذه الشروط وتُفسر وفقاً للقوانين المعمول بها. أي نزاع ينشأ عن أو يتعلق بهذه الشروط أو استخدام التطبيق يخضع للاختصاص القضائي المعمول به.</p>
+            <p>إذا ثبت أن أي حكم من هذه الشروط غير قابل للتنفيذ، فإن باقي الأحكام تظل سارية المفعول.</p>
+        </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-num">13</div>
+            <div class="section-title">تواصل معنا</div>
+        </div>
+        <div class="card">
+            <p>لأي استفسارات حول شروط الاستخدام هذه، يرجى التواصل معنا:</p>
+            <div class="contact-box">
+                <div class="contact-row">
+                    <span class="icon">&#128104;&#8205;&#128187;</span>
+                    <strong>المطور: ArtSahir</strong>
+                </div>
+                <div class="contact-row">
+                    <span class="icon">&#9993;</span>
+                    <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 <strong>ArtSahir</strong>. جميع الحقوق محفوظة.</p>
+        <p style="margin-top:8px">
+            <a href="privacy.html">سياسة الخصوصية</a> &nbsp;&bull;&nbsp;
+            <a href="terms.html">شروط الاستخدام</a>
+        </p>
+    </div>
+
+</div>
+</body>
+</html>

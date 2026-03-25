@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياقة PRO - Data Deletion | حذف البيانات</title>
+    <style>
+        :root { --bg: #0f172a; --surface: #1e293b; --border: #334155; --text: #f1f5f9; --text2: #94a3b8; --accent: #818cf8; --red: #ef4444; --green: #22c55e; --amber: #f59e0b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.8; }
+
+        .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid var(--border); padding: 32px 24px; text-align: center; }
+        .header .logo { font-size: 48px; margin-bottom: 12px; }
+        .header h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+        .header .en-title { font-size: 18px; font-weight: 600; color: var(--accent); direction: ltr; margin-bottom: 8px; }
+        .header p { color: var(--text2); font-size: 14px; }
+
+        .lang-toggle { display: flex; justify-content: center; gap: 8px; margin: 24px auto; max-width: 300px; }
+        .lang-btn { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text2); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; }
+        .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .lang-btn:hover:not(.active) { border-color: var(--accent); color: var(--text); }
+
+        .container { max-width: 720px; margin: 0 auto; padding: 0 24px 32px; }
+
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
+        .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .card p { color: var(--text2); font-size: 15px; margin-bottom: 12px; }
+        .card h3 { font-size: 17px; margin: 20px 0 12px; color: var(--accent); }
+
+        .steps { list-style: none; counter-reset: step; }
+        .steps li { counter-increment: step; position: relative; padding: 16px 16px 16px 56px; margin-bottom: 12px; background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15); border-radius: 12px; }
+        [dir="rtl"] .steps li { padding: 16px 56px 16px 16px; }
+        .steps li::before { content: counter(step); position: absolute; width: 32px; height: 32px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; top: 16px; }
+        [dir="rtl"] .steps li::before { right: 16px; }
+        [dir="ltr"] .steps li::before { left: 16px; }
+        .steps li strong { color: var(--text); display: block; margin-bottom: 4px; }
+        .steps li span { color: var(--text2); font-size: 14px; }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .data-table th, .data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        [dir="rtl"] .data-table th, [dir="rtl"] .data-table td { text-align: right; }
+        [dir="ltr"] .data-table th, [dir="ltr"] .data-table td { text-align: left; }
+        .data-table th { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.08); }
+        .data-table td { color: var(--text2); }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge.red { background: rgba(239,68,68,0.15); color: var(--red); }
+        .badge.green { background: rgba(34,197,94,0.15); color: var(--green); }
+
+        .email-box { display: flex; align-items: center; gap: 12px; padding: 20px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px; margin-top: 16px; }
+        .email-box .icon { font-size: 28px; }
+        .email-box a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 16px; }
+        .email-box a:hover { text-decoration: underline; }
+        .email-box p { margin: 0 !important; }
+
+        .note { padding: 16px 20px; background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.2); border-radius: 12px; margin-top: 16px; font-size: 14px; color: var(--amber); }
+
+        .footer { text-align: center; padding: 32px 24px; color: var(--text2); font-size: 12px; border-top: 1px solid var(--border); margin-top: 16px; }
+        .footer a { color: var(--accent); text-decoration: none; }
+        .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
+        .back-link:hover { text-decoration: underline; }
+
+        .lang-ar, .lang-en { display: none; }
+        .show-ar .lang-ar { display: block; }
+        .show-en .lang-en { display: block; }
+        .show-en { direction: ltr; text-align: left; }
+        .show-ar { direction: rtl; text-align: right; }
+    </style>
+</head>
+<body class="show-ar">
+
+<div class="header">
+    <div class="logo">&#128663;</div>
+    <div class="lang-ar"><h1>حذف البيانات</h1></div>
+    <div class="lang-en"><h1 style="direction:ltr">Data Deletion</h1></div>
+    <div class="en-title lang-ar">Data Deletion</div>
+    <div class="en-title lang-en" style="direction:rtl">حذف البيانات</div>
+    <p>سياقة PRO — Siya9a PRO</p>
+</div>
+
+<div class="lang-toggle">
+    <button class="lang-btn active" onclick="switchLang('ar')" id="btn-ar">العربية</button>
+    <button class="lang-btn" onclick="switchLang('en')" id="btn-en">English</button>
+</div>
+
+<div class="container">
+    <a href="index.html" class="back-link lang-ar">→ العودة للصفحة الرئيسية</a>
+    <a href="index.html" class="back-link lang-en">← Back to home</a>
+
+    <!-- ==================== ARABIC ==================== -->
+    <div class="lang-ar">
+
+        <div class="card">
+            <h2>&#128465; كيفية حذف بياناتك</h2>
+            <p>يمكنك حذف حسابك وجميع بياناتك المرتبطة به بطريقتين:</p>
+
+            <h3>الطريقة الأولى: من داخل التطبيق</h3>
+            <ol class="steps">
+                <li>
+                    <strong>افتح تطبيق سياقة PRO</strong>
+                    <span>تأكد من تسجيل الدخول بحسابك</span>
+                </li>
+                <li>
+                    <strong>انتقل إلى الإعدادات</strong>
+                    <span>اضغط على أيقونة الإعدادات ⚙️ في شريط التنقل السفلي</span>
+                </li>
+                <li>
+                    <strong>اضغط على "حذف الحساب"</strong>
+                    <span>ستجد الخيار في قسم "حول التطبيق" أسفل صفحة الإعدادات</span>
+                </li>
+                <li>
+                    <strong>تأكيد الحذف</strong>
+                    <span>ستظهر رسالة تأكيد — اضغط "نعم، حذف حسابي" لإتمام العملية</span>
+                </li>
+            </ol>
+
+            <h3>الطريقة الثانية: عبر البريد الإلكتروني</h3>
+            <p>إذا لم تتمكن من الوصول إلى حسابك، أرسل طلب حذف إلى:</p>
+            <div class="email-box">
+                <div class="icon">&#9993;</div>
+                <div>
+                    <a href="mailto:artsahirsupport@gmail.com?subject=طلب حذف بيانات - سياقة PRO">artsahirsupport@gmail.com</a>
+                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">اذكر في الرسالة: عنوان البريد الإلكتروني المسجل به + "طلب حذف بيانات"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>&#128196; البيانات التي يتم حذفها</h2>
+            <p>عند حذف حسابك، يتم حذف البيانات التالية نهائياً:</p>
+            <table class="data-table">
+                <thead><tr><th>نوع البيانات</th><th>الإجراء</th></tr></thead>
+                <tbody>
+                    <tr><td>معلومات الحساب (الاسم، البريد الإلكتروني)</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                    <tr><td>سجل الامتحانات والنتائج</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                    <tr><td>تقدم التعلم والإحصائيات</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                    <tr><td>سجل محادثات المعلم الذكي (AI)</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                    <tr><td>بيانات المشاركة في التحديات</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                    <tr><td>بيانات الامتحان الجماعي</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                    <tr><td>التفضيلات والإعدادات المحلية</td><td><span class="badge red">حذف نهائي</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>&#128274; بيانات لا يمكن حذفها</h2>
+            <p>بعض البيانات المجهولة الهوية قد تُحتفظ بها وفقاً للقوانين المعمول بها:</p>
+            <table class="data-table">
+                <thead><tr><th>نوع البيانات</th><th>السبب</th></tr></thead>
+                <tbody>
+                    <tr><td>بيانات التحليلات المجمعة (Firebase Analytics)</td><td><span class="badge green">مجهولة الهوية</span></td></tr>
+                    <tr><td>سجلات الأمان ومنع الاحتيال</td><td><span class="badge green">متطلب قانوني</span></td></tr>
+                </tbody>
+            </table>
+            <div class="note">
+                <strong>&#9888; ملاحظة:</strong> عملية الحذف لا رجعة فيها. بمجرد حذف حسابك، لن نتمكن من استعادة بياناتك. تأكد من حفظ أي معلومات تحتاجها قبل طلب الحذف.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>&#9202; مدة معالجة الطلب</h2>
+            <table class="data-table">
+                <thead><tr><th>الطريقة</th><th>المدة المتوقعة</th></tr></thead>
+                <tbody>
+                    <tr><td>من داخل التطبيق</td><td><strong style="color: var(--green);">فوري</strong></td></tr>
+                    <tr><td>عبر البريد الإلكتروني</td><td><strong style="color: var(--accent);">خلال 72 ساعة</strong></td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 12px;">ستتلقى رسالة تأكيد بالبريد الإلكتروني عند إتمام عملية الحذف (للطلبات عبر البريد).</p>
+        </div>
+
+        <div class="card">
+            <h2>&#128172; تواصل معنا</h2>
+            <p>إذا كان لديك أي استفسار حول حذف بياناتك:</p>
+            <div class="email-box">
+                <div class="icon">&#128231;</div>
+                <div>
+                    <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>
+                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">المطور: <strong style="color: var(--text);">ArtSahir</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <div class="lang-en">
+
+        <div class="card">
+            <h2>&#128465; How to Delete Your Data</h2>
+            <p>You can delete your account and all associated data in two ways:</p>
+
+            <h3>Method 1: In-App Deletion</h3>
+            <ol class="steps">
+                <li>
+                    <strong>Open Siya9a PRO app</strong>
+                    <span>Make sure you are signed in to your account</span>
+                </li>
+                <li>
+                    <strong>Go to Settings</strong>
+                    <span>Tap the Settings icon ⚙️ in the bottom navigation bar</span>
+                </li>
+                <li>
+                    <strong>Tap "Delete Account"</strong>
+                    <span>You'll find this option in the "About" section at the bottom of the Settings page</span>
+                </li>
+                <li>
+                    <strong>Confirm Deletion</strong>
+                    <span>A confirmation dialog will appear — tap "Yes, delete my account" to proceed</span>
+                </li>
+            </ol>
+
+            <h3>Method 2: Via Email</h3>
+            <p>If you cannot access your account, send a deletion request to:</p>
+            <div class="email-box">
+                <div class="icon">&#9993;</div>
+                <div>
+                    <a href="mailto:artsahirsupport@gmail.com?subject=Data Deletion Request - Siya9a PRO">artsahirsupport@gmail.com</a>
+                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">Include in your email: your registered email address + "Data Deletion Request"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>&#128196; Data That Will Be Deleted</h2>
+            <p>When you delete your account, the following data is permanently removed:</p>
+            <table class="data-table">
+                <thead><tr><th>Data Type</th><th>Action</th></tr></thead>
+                <tbody>
+                    <tr><td>Account information (name, email)</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                    <tr><td>Exam history and results</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                    <tr><td>Learning progress and statistics</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                    <tr><td>AI Tutor chat history</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                    <tr><td>Challenge participation data</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                    <tr><td>Group exam data</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                    <tr><td>Local preferences and settings</td><td><span class="badge red">Permanently deleted</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>&#128274; Data That Cannot Be Deleted</h2>
+            <p>Some anonymized data may be retained in accordance with applicable laws:</p>
+            <table class="data-table">
+                <thead><tr><th>Data Type</th><th>Reason</th></tr></thead>
+                <tbody>
+                    <tr><td>Aggregated analytics data (Firebase Analytics)</td><td><span class="badge green">Anonymized</span></td></tr>
+                    <tr><td>Security and fraud prevention logs</td><td><span class="badge green">Legal requirement</span></td></tr>
+                </tbody>
+            </table>
+            <div class="note">
+                <strong>&#9888; Warning:</strong> Account deletion is irreversible. Once your account is deleted, we cannot recover your data. Please save any information you need before requesting deletion.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>&#9202; Processing Time</h2>
+            <table class="data-table">
+                <thead><tr><th>Method</th><th>Expected Time</th></tr></thead>
+                <tbody>
+                    <tr><td>In-app deletion</td><td><strong style="color: var(--green);">Immediate</strong></td></tr>
+                    <tr><td>Via email</td><td><strong style="color: var(--accent);">Within 72 hours</strong></td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 12px;">You will receive a confirmation email once the deletion is complete (for email requests).</p>
+        </div>
+
+        <div class="card">
+            <h2>&#128172; Contact Us</h2>
+            <p>If you have any questions about deleting your data:</p>
+            <div class="email-box">
+                <div class="icon">&#128231;</div>
+                <div>
+                    <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>
+                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">Developer: <strong style="color: var(--text);">ArtSahir</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 <strong>ArtSahir</strong> — سياقة PRO</p>
+    <p style="margin-top:8px;">
+        <a href="privacy.html">Privacy Policy | سياسة الخصوصية</a> &nbsp;·&nbsp;
+        <a href="terms.html">Terms of Service | شروط الاستخدام</a>
+    </p>
+    <p style="margin-top:6px;"><a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a></p>
+</div>
+
+<script>
+function switchLang(lang) {
+    document.body.classList.remove('show-ar', 'show-en');
+    document.body.classList.add('show-' + lang);
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+}
+</script>
+
+</body>
+</html>

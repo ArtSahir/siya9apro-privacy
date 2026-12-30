@@ -1,300 +1,168 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سياقة PRO - Data Deletion | حذف البيانات</title>
-    <style>
-        :root { --bg: #0f172a; --surface: #1e293b; --border: #334155; --text: #f1f5f9; --text2: #94a3b8; --accent: #818cf8; --red: #ef4444; --green: #22c55e; --amber: #f59e0b; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.8; }
-
-        .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid var(--border); padding: 32px 24px; text-align: center; }
-        .header .logo { font-size: 48px; margin-bottom: 12px; }
-        .header h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
-        .header .en-title { font-size: 18px; font-weight: 600; color: var(--accent); direction: ltr; margin-bottom: 8px; }
-        .header p { color: var(--text2); font-size: 14px; }
-
-        .lang-toggle { display: flex; justify-content: center; gap: 8px; margin: 24px auto; max-width: 300px; }
-        .lang-btn { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text2); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; }
-        .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .lang-btn:hover:not(.active) { border-color: var(--accent); color: var(--text); }
-
-        .container { max-width: 720px; margin: 0 auto; padding: 0 24px 32px; }
-
-        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
-        .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-        .card p { color: var(--text2); font-size: 15px; margin-bottom: 12px; }
-        .card h3 { font-size: 17px; margin: 20px 0 12px; color: var(--accent); }
-
-        .steps { list-style: none; counter-reset: step; }
-        .steps li { counter-increment: step; position: relative; padding: 16px 16px 16px 56px; margin-bottom: 12px; background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15); border-radius: 12px; }
-        [dir="rtl"] .steps li { padding: 16px 56px 16px 16px; }
-        .steps li::before { content: counter(step); position: absolute; width: 32px; height: 32px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; top: 16px; }
-        [dir="rtl"] .steps li::before { right: 16px; }
-        [dir="ltr"] .steps li::before { left: 16px; }
-        .steps li strong { color: var(--text); display: block; margin-bottom: 4px; }
-        .steps li span { color: var(--text2); font-size: 14px; }
-
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-        .data-table th, .data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
-        [dir="rtl"] .data-table th, [dir="rtl"] .data-table td { text-align: right; }
-        [dir="ltr"] .data-table th, [dir="ltr"] .data-table td { text-align: left; }
-        .data-table th { color: var(--accent); font-weight: 600; background: rgba(99,102,241,0.08); }
-        .data-table td { color: var(--text2); }
-        .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-        .badge.red { background: rgba(239,68,68,0.15); color: var(--red); }
-        .badge.green { background: rgba(34,197,94,0.15); color: var(--green); }
-
-        .email-box { display: flex; align-items: center; gap: 12px; padding: 20px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px; margin-top: 16px; }
-        .email-box .icon { font-size: 28px; }
-        .email-box a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 16px; }
-        .email-box a:hover { text-decoration: underline; }
-        .email-box p { margin: 0 !important; }
-
-        .note { padding: 16px 20px; background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.2); border-radius: 12px; margin-top: 16px; font-size: 14px; color: var(--amber); }
-
-        .footer { text-align: center; padding: 32px 24px; color: var(--text2); font-size: 12px; border-top: 1px solid var(--border); margin-top: 16px; }
-        .footer a { color: var(--accent); text-decoration: none; }
-        .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
-        .back-link:hover { text-decoration: underline; }
-
-        .lang-ar, .lang-en { display: none; }
-        .show-ar .lang-ar { display: block; }
-        .show-en .lang-en { display: block; }
-        .show-en { direction: ltr; text-align: left; }
-        .show-ar { direction: rtl; text-align: right; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حذف البيانات — SIYA9APRO</title>
+<meta name="description" content="كيف تحذف حسابك في SIYA9APRO وبياناته: من داخل التطبيق فورًا أو بالبريد، وما يُحذف، وما يبقى ومدته.">
+<meta name="author" content="CONPLY · ARTSAHIR">
+<meta name="copyright" content="© CONPLY · ARTSAHIR">
+<meta name="robots" content="index, follow, noimageindex, noai, noimageai">
+<meta name="theme-color" content="#07172b">
+<link rel="canonical" href="https://artsahir.github.io/siya9apro-privacy/data-deletion.html">
+<link rel="alternate" hreflang="ar" href="https://artsahir.github.io/siya9apro-privacy/data-deletion.html">
+<link rel="alternate" hreflang="en" href="https://artsahir.github.io/siya9apro-privacy/en/data-deletion.html">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/arabic-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/arabic-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body class="show-ar">
+<body class="data-deletion">
 
-<div class="header">
-    <div class="logo">&#128663;</div>
-    <div class="lang-ar"><h1>حذف البيانات</h1></div>
-    <div class="lang-en"><h1 style="direction:ltr">Data Deletion</h1></div>
-    <div class="en-title lang-ar">Data Deletion</div>
-    <div class="en-title lang-en" style="direction:rtl">حذف البيانات</div>
-    <p>سياقة PRO — Siya9a PRO</p>
-</div>
-
-<div class="lang-toggle">
-    <button class="lang-btn active" onclick="switchLang('ar')" id="btn-ar">العربية</button>
-    <button class="lang-btn" onclick="switchLang('en')" id="btn-en">English</button>
-</div>
-
-<div class="container">
-    <a href="index.html" class="back-link lang-ar">→ العودة للصفحة الرئيسية</a>
-    <a href="index.html" class="back-link lang-en">← Back to home</a>
-
-    <!-- ==================== ARABIC ==================== -->
-    <div class="lang-ar">
-
-        <div class="card">
-            <h2>&#128465; كيفية حذف بياناتك</h2>
-            <p>يمكنك حذف حسابك وجميع بياناتك المرتبطة به بطريقتين:</p>
-
-            <h3>الطريقة الأولى: من داخل التطبيق</h3>
-            <ol class="steps">
-                <li>
-                    <strong>افتح تطبيق سياقة PRO</strong>
-                    <span>تأكد من تسجيل الدخول بحسابك</span>
-                </li>
-                <li>
-                    <strong>انتقل إلى الإعدادات</strong>
-                    <span>اضغط على أيقونة الإعدادات ⚙️ في شريط التنقل السفلي</span>
-                </li>
-                <li>
-                    <strong>اضغط على "حذف الحساب"</strong>
-                    <span>ستجد الخيار في قسم "حول التطبيق" أسفل صفحة الإعدادات</span>
-                </li>
-                <li>
-                    <strong>تأكيد الحذف</strong>
-                    <span>ستظهر رسالة تأكيد — اضغط "نعم، حذف حسابي" لإتمام العملية</span>
-                </li>
-            </ol>
-
-            <h3>الطريقة الثانية: عبر البريد الإلكتروني</h3>
-            <p>إذا لم تتمكن من الوصول إلى حسابك، أرسل طلب حذف إلى:</p>
-            <div class="email-box">
-                <div class="icon">&#9993;</div>
-                <div>
-                    <a href="mailto:artsahirsupport@gmail.com?subject=طلب حذف بيانات - سياقة PRO">artsahirsupport@gmail.com</a>
-                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">اذكر في الرسالة: عنوان البريد الإلكتروني المسجل به + "طلب حذف بيانات"</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>&#128196; البيانات التي يتم حذفها</h2>
-            <p>عند حذف حسابك، يتم حذف البيانات التالية نهائياً:</p>
-            <table class="data-table">
-                <thead><tr><th>نوع البيانات</th><th>الإجراء</th></tr></thead>
-                <tbody>
-                    <tr><td>معلومات الحساب (الاسم، البريد الإلكتروني)</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                    <tr><td>سجل الامتحانات والنتائج</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                    <tr><td>تقدم التعلم والإحصائيات</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                    <tr><td>سجل محادثات المعلم الذكي (AI)</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                    <tr><td>بيانات المشاركة في التحديات</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                    <tr><td>بيانات الامتحان الجماعي</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                    <tr><td>التفضيلات والإعدادات المحلية</td><td><span class="badge red">حذف نهائي</span></td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="card">
-            <h2>&#128274; بيانات لا يمكن حذفها</h2>
-            <p>بعض البيانات المجهولة الهوية قد تُحتفظ بها وفقاً للقوانين المعمول بها:</p>
-            <table class="data-table">
-                <thead><tr><th>نوع البيانات</th><th>السبب</th></tr></thead>
-                <tbody>
-                    <tr><td>بيانات التحليلات المجمعة (Firebase Analytics)</td><td><span class="badge green">مجهولة الهوية</span></td></tr>
-                    <tr><td>سجلات الأمان ومنع الاحتيال</td><td><span class="badge green">متطلب قانوني</span></td></tr>
-                </tbody>
-            </table>
-            <div class="note">
-                <strong>&#9888; ملاحظة:</strong> عملية الحذف لا رجعة فيها. بمجرد حذف حسابك، لن نتمكن من استعادة بياناتك. تأكد من حفظ أي معلومات تحتاجها قبل طلب الحذف.
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>&#9202; مدة معالجة الطلب</h2>
-            <table class="data-table">
-                <thead><tr><th>الطريقة</th><th>المدة المتوقعة</th></tr></thead>
-                <tbody>
-                    <tr><td>من داخل التطبيق</td><td><strong style="color: var(--green);">فوري</strong></td></tr>
-                    <tr><td>عبر البريد الإلكتروني</td><td><strong style="color: var(--accent);">خلال 72 ساعة</strong></td></tr>
-                </tbody>
-            </table>
-            <p style="margin-top: 12px;">ستتلقى رسالة تأكيد بالبريد الإلكتروني عند إتمام عملية الحذف (للطلبات عبر البريد).</p>
-        </div>
-
-        <div class="card">
-            <h2>&#128172; تواصل معنا</h2>
-            <p>إذا كان لديك أي استفسار حول حذف بياناتك:</p>
-            <div class="email-box">
-                <div class="icon">&#128231;</div>
-                <div>
-                    <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>
-                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">المطور: <strong style="color: var(--text);">ArtSahir</strong></p>
-                </div>
-            </div>
-        </div>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">
+        <img class="logo guard" src="logo.png" alt="" width="56" height="56" draggable="false">
+        <div><span dir="ltr">SIYA9APRO</span><small>من CONPLY · ARTSAHIR</small></div>
+      </a>
+      <a class="lang" href="en/data-deletion.html" hreflang="en" lang="en">English</a>
     </div>
-
-    <!-- ==================== ENGLISH ==================== -->
-    <div class="lang-en">
-
-        <div class="card">
-            <h2>&#128465; How to Delete Your Data</h2>
-            <p>You can delete your account and all associated data in two ways:</p>
-
-            <h3>Method 1: In-App Deletion</h3>
-            <ol class="steps">
-                <li>
-                    <strong>Open Siya9a PRO app</strong>
-                    <span>Make sure you are signed in to your account</span>
-                </li>
-                <li>
-                    <strong>Go to Settings</strong>
-                    <span>Tap the Settings icon ⚙️ in the bottom navigation bar</span>
-                </li>
-                <li>
-                    <strong>Tap "Delete Account"</strong>
-                    <span>You'll find this option in the "About" section at the bottom of the Settings page</span>
-                </li>
-                <li>
-                    <strong>Confirm Deletion</strong>
-                    <span>A confirmation dialog will appear — tap "Yes, delete my account" to proceed</span>
-                </li>
-            </ol>
-
-            <h3>Method 2: Via Email</h3>
-            <p>If you cannot access your account, send a deletion request to:</p>
-            <div class="email-box">
-                <div class="icon">&#9993;</div>
-                <div>
-                    <a href="mailto:artsahirsupport@gmail.com?subject=Data Deletion Request - Siya9a PRO">artsahirsupport@gmail.com</a>
-                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">Include in your email: your registered email address + "Data Deletion Request"</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>&#128196; Data That Will Be Deleted</h2>
-            <p>When you delete your account, the following data is permanently removed:</p>
-            <table class="data-table">
-                <thead><tr><th>Data Type</th><th>Action</th></tr></thead>
-                <tbody>
-                    <tr><td>Account information (name, email)</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                    <tr><td>Exam history and results</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                    <tr><td>Learning progress and statistics</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                    <tr><td>AI Tutor chat history</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                    <tr><td>Challenge participation data</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                    <tr><td>Group exam data</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                    <tr><td>Local preferences and settings</td><td><span class="badge red">Permanently deleted</span></td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="card">
-            <h2>&#128274; Data That Cannot Be Deleted</h2>
-            <p>Some anonymized data may be retained in accordance with applicable laws:</p>
-            <table class="data-table">
-                <thead><tr><th>Data Type</th><th>Reason</th></tr></thead>
-                <tbody>
-                    <tr><td>Aggregated analytics data (Firebase Analytics)</td><td><span class="badge green">Anonymized</span></td></tr>
-                    <tr><td>Security and fraud prevention logs</td><td><span class="badge green">Legal requirement</span></td></tr>
-                </tbody>
-            </table>
-            <div class="note">
-                <strong>&#9888; Warning:</strong> Account deletion is irreversible. Once your account is deleted, we cannot recover your data. Please save any information you need before requesting deletion.
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>&#9202; Processing Time</h2>
-            <table class="data-table">
-                <thead><tr><th>Method</th><th>Expected Time</th></tr></thead>
-                <tbody>
-                    <tr><td>In-app deletion</td><td><strong style="color: var(--green);">Immediate</strong></td></tr>
-                    <tr><td>Via email</td><td><strong style="color: var(--accent);">Within 72 hours</strong></td></tr>
-                </tbody>
-            </table>
-            <p style="margin-top: 12px;">You will receive a confirmation email once the deletion is complete (for email requests).</p>
-        </div>
-
-        <div class="card">
-            <h2>&#128172; Contact Us</h2>
-            <p>If you have any questions about deleting your data:</p>
-            <div class="email-box">
-                <div class="icon">&#128231;</div>
-                <div>
-                    <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>
-                    <p style="font-size:13px; color: var(--text2); margin-top:4px;">Developer: <strong style="color: var(--text);">ArtSahir</strong></p>
-                </div>
-            </div>
-        </div>
+    <h1>حذف البيانات</h1>
+    <div class="meta">
+      <span><b>المطوّر:</b> CONPLY · ARTSAHIR</span>
+      <span><b>التطبيق:</b> SIYA9APRO (أندرويد)</span>
+      <span><b>آخر تحديث:</b> 30 ديسمبر 2026</span>
     </div>
+  </div>
+</header>
 
-</div>
+<nav class="docnav" aria-label="الوثائق">
+  <div class="wrap">
+    <a href="index.html">نظرة عامة</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="terms.html">شروط الاستخدام</a>
+    <a class="active" aria-current="page" href="data-deletion.html">حذف البيانات</a>
+    <a href="intellectual-property.html">الملكية الفكرية</a>
+    <a href="design-register.html">سجل التصاميم</a>
+    <a href="app-map.html">خريطة التطبيق</a>
+  </div>
+</nav>
 
-<div class="footer">
-    <p>&copy; 2026 <strong>ArtSahir</strong> — سياقة PRO</p>
-    <p style="margin-top:8px;">
-        <a href="privacy.html">Privacy Policy | سياسة الخصوصية</a> &nbsp;·&nbsp;
-        <a href="terms.html">Terms of Service | شروط الاستخدام</a>
-    </p>
-    <p style="margin-top:6px;"><a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a></p>
-</div>
+<main>
+  <div class="card">
+    <p class="lead">تستطيع أن تحذف حسابك في <strong>SIYA9APRO</strong> («سياقة PRO») وكل ما يرتبط به في أي وقت: <strong>فورًا من داخل التطبيق</strong>، أو <strong>برسالة إلى المطوّر</strong> CONPLY · ARTSAHIR إن لم يعد التطبيق عندك أو تعذّر عليك الدخول.</p>
+    <p>وتبيّن هذه الصفحة ما يُحذف، وما يبقى ومدته، وكيف تحذف جزءًا من بياناتك دون الحساب كله.</p>
+  </div>
 
-<script>
-function switchLang(lang) {
-    document.body.classList.remove('show-ar', 'show-en');
-    document.body.classList.add('show-' + lang);
-    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
-    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-}
-</script>
+  <div class="card toc">
+    <h2>المحتويات</h2>
+    <ol>
+      <li><a href="#in-app">الحذف من داخل التطبيق</a></li>
+      <li><a href="#request">طلب الحذف بالبريد</a></li>
+      <li><a href="#deleted">ما يُحذف</a></li>
+      <li><a href="#kept">ما يبقى ومدته</a></li>
+      <li><a href="#partial">حذف جزء من البيانات</a></li>
+      <li><a href="#guest">إن استعملت التطبيق دون حساب</a></li>
+      <li><a href="#questions">أسئلة شائعة</a></li>
+      <li><a href="#contact">التواصل</a></li>
+    </ol>
+  </div>
+
+  <section id="in-app">
+    <h2>1. الحذف من داخل التطبيق</h2>
+    <p>هذه أسرع طريقة، وتعمل وأنت داخل بالحساب الذي تريد حذفه، ومعك اتصال بالإنترنت:</p>
+    <ol class="steps">
+      <li>افتح التطبيق واضغط على صورتك في أعلى الصفحة الرئيسية، فتُفتح صفحة <strong>«ملفي الشخصي»</strong>.</li>
+      <li>انزل إلى آخر الصفحة واضغط <strong>«حذف الحساب نهائيًا»</strong>. وفي الإصدارات الأقدم من 2.0 تجد الزر في إعدادات الملف الشخصي.</li>
+      <li>اقرأ التنبيه ثم اضغط <strong>«حذف نهائي»</strong>.</li>
+      <li>يُحذف الحساب وبياناته من خوادمنا في الحال، وتُمحى نسخته من هاتفك، ويخرجك التطبيق منه.</li>
+    </ol>
+    <div class="note"><strong>لا رجعة في الحذف.</strong> تضيع نتائجك ومستواك وشهادتك وسجل تحدياتك نهائيًا، ولا نستطيع استرجاعها.</div>
+  </section>
+
+  <section id="request">
+    <h2>2. طلب الحذف بالبريد</h2>
+    <p>أرسل الرسالة من العنوان المسجَّل في حسابك، أو اذكره فيها، واكتب هل تريد حذف الحساب كله أم بيانات بعينها:</p>
+    <p><a class="button" href="mailto:artsahirsupport@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20-%20SIYA9APRO&amp;body=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%81%D9%8A%20SIYA9APRO%20%D9%88%D9%83%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%87.%0A%0A%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D9%84%3A%20%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%3A%20">اكتب طلب الحذف</a></p>
+    <p>أو اكتب بنفسك إلى <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a> بعنوان «طلب حذف بيانات». ننفّذ الطلب خلال <strong>72 ساعة</strong> ونرسل إليك تأكيدًا بالبريد. وقد نطلب منك ما يثبت أن الحساب لك، حتى لا يحذفه غيرك.</p>
+  </section>
+
+  <section id="deleted">
+    <h2>3. ما يُحذف</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>البيانات</th><th>ما تشمله</th></tr>
+        <tr><td><strong>الحساب</strong></td><td>الاسم، والبريد الإلكتروني، والجنس، والبلد والمدينة، والصورة الرمزية، وتاريخ الامتحان، وخيار إخفاء الملف.</td></tr>
+        <tr><td><strong>الدخول</strong></td><td>سجل الدخول وكلمة المرور المشفّرة، وما أرسلته Google عند الدخول بحسابها: الاسم والبريد ورابط الصورة.</td></tr>
+        <tr><td><strong>التقدم</strong></td><td>نتائج الامتحانات وأعداد الأسئلة وأفضل نتيجة، والمستوى والشهادة، ونتائج التحديات.</td></tr>
+        <tr><td><strong>المشاركات</strong></td><td>النتائج والأسئلة التي شاركتها مع المتعلمين، ومشاركاتك في الامتحان الجماعي، وملاحظاتك المرسلة من داخل التطبيق.</td></tr>
+        <tr><td><strong>التحديات</strong></td><td>الغرف والإجابات المرتبطة برقم جهازك.</td></tr>
+        <tr><td><strong>الهاتف</strong></td><td>نسخة ملفك وتقدمك في الامتحانات المحفوظة على الهاتف الذي حذفت الحساب منه.</td></tr>
+      </table>
+    </div>
+    <p>ويختفي اسمك من لوحات المتصدرين ومن قوائم الممتحنين. أما محادثات المدرب الذكي فلا نحفظها أصلًا بعد انتهاء الجلسة.</p>
+  </section>
+
+  <section id="kept">
+    <h2>4. ما يبقى ومدته</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>البيانات</th><th>لماذا تبقى</th><th>المدة</th></tr>
+        <tr><td><strong>إحصاءات الاستعمال</strong></td><td>لدى Google Analytics، مرتبطة برقم تثبيت عشوائي لا باسمك ولا ببريدك.</td><td>14 شهرًا على الأكثر.</td></tr>
+        <tr><td><strong>تقارير الأعطال</strong></td><td>لدى Firebase Crashlytics، لإصلاح الأعطال، ولا تحمل اسمك ولا بريدك.</td><td>90 يومًا.</td></tr>
+        <tr><td><strong>بيانات الإعلانات</strong></td><td>لدى Google AdMob، مرتبطة بمعرّف الإعلانات في هاتفك لا بحسابك.</td><td>وفق سياسة Google، وتستطيع حذف المعرّف من إعدادات هاتفك.</td></tr>
+        <tr><td><strong>السجلات التقنية</strong></td><td>لدى مزوّد الخادم Supabase، لتشغيل الخدمة وحمايتها، وقد تحمل عنوان IP.</td><td>مدة قصيرة، وتُحذف آليًا.</td></tr>
+        <tr><td><strong>رسائلك إلينا</strong></td><td>لمتابعة طلبك وإثبات تنفيذه.</td><td>ما دامت لازمة، أو حتى تطلب حذفها.</td></tr>
+      </table>
+    </div>
+    <p>ولا نحتفظ بغير ذلك إلا ما يلزمنا القانون بحفظه، وللمدة التي يحددها.</p>
+  </section>
+
+  <section id="partial">
+    <h2>5. حذف جزء من البيانات</h2>
+    <p>لست مضطرًا إلى حذف الحساب كله:</p>
+    <ul>
+      <li><strong>الاسم والبلد والمدينة:</strong> غيّرها من «ملفي الشخصي»، ثم «تعديل الملف الشخصي».</li>
+      <li><strong>الصورة الرمزية وتاريخ الامتحان:</strong> غيّرهما من صفحة «ملفي الشخصي» نفسها.</li>
+      <li><strong>إحصاءاتك أمام الآخرين:</strong> فعّل «إخفاء الملف الشخصي».</li>
+      <li><strong>نتيجة أو سؤال شاركته، أو مشاركة في امتحان جماعي:</strong> اكتب إلينا كما في <a href="#request">القسم 2</a> واذكر التاريخ.</li>
+      <li><strong>ما على الهاتف وحده:</strong> إعدادات الهاتف، ثم التطبيقات، ثم SIYA9APRO، ثم التخزين، ثم «مسح البيانات».</li>
+      <li><strong>معرّف الإعلانات:</strong> احذفه أو غيّره من إعدادات Google في هاتفك.</li>
+    </ul>
+  </section>
+
+  <section id="guest">
+    <h2>6. إن استعملت التطبيق دون حساب</h2>
+    <p>يبقى تقدمك على هاتفك وحده، ويُمحى بمسح بيانات التطبيق أو بإلغاء تثبيته. ولا يصل إلى خوادمنا إلا ما شاركت به في الامتحان الجماعي والتحديات: اسم العرض والمدينة والنتيجة ورقم الجهاز العشوائي. ولحذفه اكتب إلينا باسم العرض والمدينة والتاريخ.</p>
+  </section>
+
+  <section id="questions">
+    <h2>7. أسئلة شائعة</h2>
+    <h3>هل أستطيع استرجاع حسابي بعد حذفه؟</h3>
+    <p>لا. وإن سجّلت بعدها بالبريد نفسه فسيكون حسابًا جديدًا فارغًا.</p>
+    <h3>ألغيت تثبيت التطبيق، فهل حُذف حسابي؟</h3>
+    <p>لا. إلغاء التثبيت يمحو ما على الهاتف فقط. احذف الحساب من داخل التطبيق أولًا، أو اطلب حذفه بالبريد.</p>
+    <h3>نسيت كلمة المرور ولا أستطيع الدخول.</h3>
+    <p>اطلب الحذف بالبريد من العنوان المسجَّل في حسابك.</p>
+  </section>
+
+  <section id="contact">
+    <h2>8. التواصل</h2>
+    <div class="contact">
+      <div class="item"><b>المطوّر</b>CONPLY · ARTSAHIR</div>
+      <div class="item"><b>طلبات الحذف</b><a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a></div>
+      <div class="item"><b>التطبيق</b>SIYA9APRO (Google Play)</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><bdi dir="ltr">© 2026 CONPLY · ARTSAHIR · SIYA9APRO</bdi>. جميع الحقوق محفوظة.</span>
+    <span>للتواصل: <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a> · <a href="index.html">كل الوثائق القانونية</a></span>
+  </div>
+</footer>
 
 </body>
 </html>

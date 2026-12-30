@@ -1,670 +1,296 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سياسة الخصوصية - سياقة PRO</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --card: #1e293b;
-            --border: #334155;
-            --text: #f1f5f9;
-            --text2: #94a3b8;
-            --accent: #818cf8;
-            --accent2: #6366f1;
-            --blue: #3b82f6;
-            --green: #10b981;
-            --amber: #f59e0b;
-            --pink: #ec4899;
-            --red: #ef4444;
-            --cyan: #06b6d4;
-            --radius: 16px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Arabic', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.8;
-            min-height: 100vh;
-        }
-        .container { max-width: 800px; margin: 0 auto; padding: 24px 16px 60px; }
-
-        /* Header */
-        .header {
-            text-align: center;
-            padding: 48px 0 32px;
-        }
-        .header-icon {
-            width: 72px; height: 72px;
-            background: rgba(99,102,241,0.15);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 16px;
-            font-size: 32px;
-        }
-        .header h1 {
-            font-size: 28px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-        .header .subtitle {
-            color: var(--text2);
-            font-size: 14px;
-        }
-        .header .updated {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 4px 14px;
-            background: rgba(99,102,241,0.12);
-            border-radius: 20px;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        /* Nav */
-        .nav-bar {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 32px;
-            flex-wrap: wrap;
-        }
-        .nav-bar a {
-            padding: 8px 18px;
-            border-radius: 10px;
-            background: var(--surface);
-            color: var(--text2);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            border: 1px solid var(--border);
-            transition: all 0.2s;
-        }
-        .nav-bar a:hover, .nav-bar a.active {
-            background: var(--accent2);
-            color: white;
-            border-color: var(--accent2);
-        }
-
-        /* Intro card */
-        .intro-card {
-            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(59,130,246,0.08));
-            border: 1px solid rgba(99,102,241,0.2);
-            border-radius: var(--radius);
-            padding: 24px;
-            margin-bottom: 24px;
-            font-size: 14px;
-            color: var(--text2);
-        }
-
-        /* Section */
-        .section { margin-bottom: 20px; }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-            padding: 4px 0;
-        }
-        .section-num {
-            width: 32px; height: 32px;
-            background: rgba(99,102,241,0.15);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--accent);
-            font-weight: 800;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-        .section-title {
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        /* Card */
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 12px;
-        }
-        .card p {
-            color: var(--text2);
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-        .card p:last-child { margin-bottom: 0; }
-
-        /* Sub header */
-        .sub-header {
-            font-weight: 700;
-            font-size: 14px;
-            color: var(--text);
-            margin: 14px 0 6px;
-        }
-        .sub-header:first-child { margin-top: 0; }
-
-        /* Bullet list */
-        .bullet-list { list-style: none; padding: 0; margin: 8px 0; }
-        .bullet-list li {
-            padding: 5px 0;
-            padding-right: 20px;
-            position: relative;
-            color: var(--text2);
-            font-size: 14px;
-        }
-        .bullet-list li::before {
-            content: '';
-            position: absolute;
-            right: 4px;
-            top: 13px;
-            width: 6px; height: 6px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-
-        /* Service card */
-        .service-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
-            margin: 8px 0;
-        }
-        .service-card .service-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 6px;
-        }
-        .service-name {
-            font-weight: 700;
-            font-size: 15px;
-            color: var(--text);
-        }
-        .service-type {
-            font-size: 11px;
-            color: var(--text2);
-            background: rgba(255,255,255,0.05);
-            padding: 2px 10px;
-            border-radius: 8px;
-        }
-        .service-desc {
-            font-size: 13px;
-            color: var(--text2);
-            margin-bottom: 8px;
-        }
-        .service-link {
-            color: var(--blue);
-            font-size: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .service-link:hover { text-decoration: underline; }
-        .service-link::after { content: ' \2190'; }
-
-        /* Permission */
-        .perm-item {
-            display: flex;
-            gap: 10px;
-            padding: 8px 0;
-            align-items: flex-start;
-        }
-        .perm-dot {
-            width: 8px; height: 8px;
-            background: var(--green);
-            border-radius: 50%;
-            margin-top: 7px;
-            flex-shrink: 0;
-        }
-        .perm-name { font-weight: 700; font-size: 14px; color: var(--text); }
-        .perm-desc { font-size: 13px; color: var(--text2); }
-
-        /* Right item */
-        .right-item { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .right-item:last-child { border-bottom: none; }
-        .right-title { font-weight: 700; font-size: 14px; color: var(--text); }
-        .right-desc { font-size: 13px; color: var(--text2); }
-
-        /* Contact */
-        .contact-box {
-            background: rgba(59,130,246,0.08);
-            border: 1px solid rgba(59,130,246,0.2);
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 12px;
-        }
-        .contact-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 6px 0;
-        }
-        .contact-row .icon { font-size: 18px; }
-        .contact-row a {
-            color: var(--blue);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-        }
-        .contact-row a:hover { text-decoration: underline; }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 32px 0 16px;
-            color: var(--text2);
-            font-size: 12px;
-            border-top: 1px solid var(--border);
-            margin-top: 24px;
-        }
-        .footer a { color: var(--accent); text-decoration: none; }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .container { padding: 16px 12px 48px; }
-            .header { padding: 32px 0 24px; }
-            .header h1 { font-size: 24px; }
-            .card { padding: 16px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية — SIYA9APRO</title>
+<meta name="description" content="كيف يتعامل تطبيق SIYA9APRO من CONPLY · ARTSAHIR مع معلوماتك: الحساب والتقدم، والإعلانات والإحصاءات، وما يراه الآخرون، ومدة الحفظ، وحقوقك.">
+<meta name="author" content="CONPLY · ARTSAHIR">
+<meta name="copyright" content="© CONPLY · ARTSAHIR">
+<meta name="robots" content="index, follow, noimageindex, noai, noimageai">
+<meta name="theme-color" content="#07172b">
+<link rel="canonical" href="https://artsahir.github.io/siya9apro-privacy/privacy.html">
+<link rel="alternate" hreflang="ar" href="https://artsahir.github.io/siya9apro-privacy/privacy.html">
+<link rel="alternate" hreflang="en" href="https://artsahir.github.io/siya9apro-privacy/en/privacy.html">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/arabic-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/arabic-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<div class="container">
+<body class="privacy">
 
-    <!-- Navigation -->
-    <div class="nav-bar">
-        <a href="privacy.html" class="active">سياسة الخصوصية</a>
-        <a href="terms.html">شروط الاستخدام</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">
+        <img class="logo guard" src="logo.png" alt="" width="56" height="56" draggable="false">
+        <div><span dir="ltr">SIYA9APRO</span><small>من CONPLY · ARTSAHIR</small></div>
+      </a>
+      <a class="lang" href="en/privacy.html" hreflang="en" lang="en">English</a>
     </div>
-
-    <!-- Header -->
-    <div class="header">
-        <div class="header-icon">&#128737;</div>
-        <h1>سياسة الخصوصية</h1>
-        <p class="subtitle">تطبيق سياقة PRO لتعليم السياقة في المغرب</p>
-        <span class="updated">آخر تحديث: 25 مارس 2026</span>
+    <h1>سياسة الخصوصية</h1>
+    <div class="meta">
+      <span><b>المطوّر:</b> CONPLY · ARTSAHIR</span>
+      <span><b>التطبيق:</b> SIYA9APRO (أندرويد)</span>
+      <span><b>آخر تحديث:</b> 30 ديسمبر 2026</span>
     </div>
+  </div>
+</header>
 
-    <!-- Intro -->
-    <div class="intro-card">
-        مرحباً بك في تطبيق <strong>سياقة PRO</strong> ("التطبيق"). يُدار التطبيق بواسطة المطور <strong>ArtSahir</strong>.
-        تصف سياسة الخصوصية هذه كيفية جمع معلوماتك الشخصية واستخدامها وحمايتها عند استخدامك للتطبيق.
-        باستخدامك للتطبيق، فإنك توافق على الممارسات الموضحة في هذه السياسة.
+<nav class="docnav" aria-label="الوثائق">
+  <div class="wrap">
+    <a href="index.html">نظرة عامة</a>
+    <a class="active" aria-current="page" href="privacy.html">سياسة الخصوصية</a>
+    <a href="terms.html">شروط الاستخدام</a>
+    <a href="data-deletion.html">حذف البيانات</a>
+    <a href="intellectual-property.html">الملكية الفكرية</a>
+    <a href="design-register.html">سجل التصاميم</a>
+    <a href="app-map.html">خريطة التطبيق</a>
+  </div>
+</nav>
+
+<main>
+  <div class="card">
+    <p class="lead">تشرح هذه السياسة ما يستعمله تطبيق <strong>SIYA9APRO</strong> («التطبيق») من معلومات، ولماذا، ومن يتلقاها، وما لك من خيارات. المسؤول عن التطبيق وعن البيانات المذكورة هنا هو المطوّر <strong>CONPLY · ARTSAHIR</strong> («نحن»). وتسري السياسة على تطبيق أندرويد المنشور على Google Play.</p>
+    <p>باختصار: <strong>الحساب اختياري</strong>، ولا يطلب التطبيق <strong>موقعك الجغرافي</strong>، ولا <strong>نبيع بياناتك</strong>، وتحذف حسابك في أي وقت من <a href="data-deletion.html">صفحة حذف البيانات</a>. ولأي سؤال: <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>.</p>
+  </div>
+
+  <div class="card toc">
+    <h2>المحتويات</h2>
+    <ol>
+      <li><a href="#given">ما تقدّمه لنا</a></li>
+      <li><a href="#created">ما يُنشأ أثناء الاستعمال</a></li>
+      <li><a href="#device">ما يبقى على هاتفك</a></li>
+      <li><a href="#never">ما لا نجمعه</a></li>
+      <li><a href="#visible">ما يراه المتعلمون الآخرون</a></li>
+      <li><a href="#use">لماذا تُستعمل المعلومات</a></li>
+      <li><a href="#recipients">من يتلقى المعلومات</a></li>
+      <li><a href="#ads">الإعلانات والموافقة</a></li>
+      <li><a href="#coach">المدرب الذكي</a></li>
+      <li><a href="#retention">مدة الحفظ</a></li>
+      <li><a href="#deletion">حذف بياناتك</a></li>
+      <li><a href="#rights">حقوقك</a></li>
+      <li><a href="#transfers">النقل بين البلدان</a></li>
+      <li><a href="#security">الأمان</a></li>
+      <li><a href="#permissions">الأذونات</a></li>
+      <li><a href="#notices">الإشعارات</a></li>
+      <li><a href="#children">الأطفال</a></li>
+      <li><a href="#changes">تغيير هذه السياسة</a></li>
+      <li><a href="#contact">التواصل</a></li>
+    </ol>
+  </div>
+
+  <section id="given">
+    <h2>1. ما تقدّمه لنا</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>متى</th><th>ما نحفظه</th></tr>
+        <tr><td><strong>إنشاء حساب</strong></td><td>الاسم الكامل، والبريد الإلكتروني، وكلمة مرور تُحفظ مشفّرة فلا نستطيع قراءتها، والجنس، والبلد والمدينة، وصورة رمزية تختارها من صور التطبيق، وتاريخ امتحانك إن شئت.</td></tr>
+        <tr><td><strong>الدخول بحساب Google</strong></td><td>بريدك الإلكتروني واسمك ورابط صورة حسابك كما ترسلها Google. لا نصل إلى جهات اتصالك ولا إلى أي بيانات أخرى في حسابك.</td></tr>
+        <tr><td><strong>التعلّم وأنت داخل بحسابك</strong></td><td>نتائج الامتحانات التدريبية، وعدد الأسئلة التي أجبت عنها، وأفضل نتيجة، والمستوى والشهادة، ونتائج التحديات.</td></tr>
+        <tr><td><strong>الامتحان الجماعي والتحديات</strong></td><td>اسم العرض الذي تختاره، والمدينة والبلد، والإجابات والنتائج، مع رقم عشوائي للجهاز يتيح لك المشاركة دون حساب. لا نستعمل هذا الرقم لتتبّعك خارج التطبيق.</td></tr>
+        <tr><td><strong>مشاركة نتيجتك</strong></td><td>اسمك ومدينتك ونتيجتك والأسئلة التي اخترتها. المشاركة اختيارية.</td></tr>
+        <tr><td><strong>سؤال المدرب الذكي</strong></td><td>نص رسالتك، حتى 1000 حرف. انظر <a href="#coach">القسم 9</a>.</td></tr>
+        <tr><td><strong>مراسلتنا</strong></td><td>عنوان بريدك وما تكتبه.</td></tr>
+      </table>
     </div>
+  </section>
 
-    <!-- 1. المعلومات التي نجمعها -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">1</div>
-            <div class="section-title">المعلومات التي نجمعها</div>
-        </div>
-        <div class="card">
-            <div class="sub-header">أ. معلومات الحساب</div>
-            <p>عند إنشاء حساب، نجمع: الاسم الكامل، البريد الإلكتروني، الجنس (ذكر/أنثى)، البلد والمدينة، صورة الملف الشخصي (اختيارية)، وتاريخ الامتحان المقرر (اختياري).</p>
-
-            <div class="sub-header">ب. بيانات الأداء والتقدم</div>
-            <p>نخزن بيانات تقدمك التعليمي تشمل: نتائج الامتحانات التدريبية، عدد الأسئلة المُجاب عنها، أفضل نتيجة، سجل التحديات (انتصارات/هزائم/تعادلات)، المستوى الحالي والشهادات المكتسبة.</p>
-
-            <div class="sub-header">ج. معرّف الجهاز</div>
-            <p>ننشئ معرّفاً فريداً لجهازك يُستخدم للمشاركة في الامتحانات الجماعية والتحديات دون الحاجة لتسجيل الدخول. لا يرتبط هذا المعرّف بهويتك الشخصية ولا يُشارك مع أطراف خارجية.</p>
-
-            <div class="sub-header">د. بيانات التفاعل الاجتماعي</div>
-            <p>عند المشاركة في الامتحانات الجماعية أو التحديات، نجمع: اسم العرض، المدينة والبلد، النتائج والإجابات. هذه البيانات قد تكون مرئية للمشاركين الآخرين في لوحات المتصدرين.</p>
-
-            <div class="sub-header">هـ. استفسارات المدرب الذكي</div>
-            <p>عند استخدام المدرب الذكي (AI Tutor)، تُرسل رسائلك (بحد أقصى 1000 حرف) إلى خادمنا الوسيط ثم إلى واجهة برمجة الذكاء الاصطناعي. لا نرسل بياناتك الشخصية مع الاستفسارات ولا نخزّن محادثاتك بعد انتهاء الجلسة.</p>
-
-            <div class="sub-header">و. التقييمات والملاحظات</div>
-            <p>عند تقديم ملاحظات داخل التطبيق، نجمع: تقييمك (1-5 نجوم) ونص الملاحظة (اختياري).</p>
-        </div>
+  <section id="created">
+    <h2>2. ما يُنشأ أثناء الاستعمال</h2>
+    <p>حين يتصل التطبيق بالإنترنت تتلقى الخدمات التالية ما يحمله أي اتصال (عنوان IP والتفاصيل التقنية للطلب)، وما هو مذكور هنا:</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>الميزة</th><th>المعلومات</th><th>من يتلقاها</th></tr>
+        <tr><td><strong>الإحصاءات</strong></td><td>الصفحات التي تفتحها، والامتحانات التي تنهيها (رقم السلسلة والنسبة)، ومدة الجلسات، ورقم تثبيت عشوائي، ومعرّف الإعلانات، وطراز الجهاز وإصدار النظام واللغة، والمنطقة التقريبية المستنتجة من عنوان IP.</td><td>Google Analytics for Firebase</td></tr>
+        <tr><td><strong>تقارير الأعطال</strong></td><td>موضع العطل في البرنامج، وطراز الجهاز وإصدار النظام والذاكرة المتاحة، ورقم تثبيت عشوائي، والصفحات التي فُتحت قبل العطل. تُرسل ابتداءً من الإصدار 2.0.</td><td>Firebase Crashlytics</td></tr>
+        <tr><td><strong>الإعلانات</strong></td><td>معرّف الإعلانات، والموقع التقريبي المستنتج من عنوان IP، ومعلومات الجهاز، والإعلانات المعروضة وتفاعلك معها.</td><td>Google AdMob وشركاؤها الإعلانيون</td></tr>
+        <tr><td><strong>الإشعارات</strong></td><td>رمز عشوائي توصل به Google الإشعارات إلى هاتفك.</td><td>Firebase Cloud Messaging</td></tr>
+        <tr><td><strong>إعدادات التطبيق</strong></td><td>رقم تثبيت عشوائي، وإصدار التطبيق، والبلد واللغة، لتصل إليك الإعدادات المناسبة.</td><td>Firebase Remote Config</td></tr>
+        <tr><td><strong>الصور والأصوات والفيديو</strong></td><td>الملف المطلوب فقط.</td><td>Firebase Storage وCloudinary وSupabase</td></tr>
+        <tr><td><strong>التقييم والتحديث</strong></td><td>إصدار التطبيق، والتقييم الذي تختاره في نافذة Google نفسها.</td><td>Google Play</td></tr>
+      </table>
     </div>
+    <p>لا نضيف اسمك ولا بريدك إلى الإحصاءات ولا إلى تقارير الأعطال ولا إلى طلبات الإعلانات.</p>
+  </section>
 
-    <!-- 2. كيف نستخدم معلوماتك -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">2</div>
-            <div class="section-title">كيف نستخدم معلوماتك</div>
-        </div>
-        <div class="card">
-            <ul class="bullet-list">
-                <li>تقديم خدمات التطبيق وتحسينها (الامتحانات، الدروس، التحديات)</li>
-                <li>تتبع تقدمك التعليمي ومزامنته عبر الأجهزة</li>
-                <li>تمكين الميزات الاجتماعية (لوحات المتصدرين، التحديات الجماعية)</li>
-                <li>إرسال إشعارات تذكيرية (بموافقتك)</li>
-                <li>عرض إعلانات مناسبة (مع احترام تفضيلات موافقتك)</li>
-                <li>تحليل الاستخدام بشكل مجهول لتحسين التجربة</li>
-                <li>ضمان أمن التطبيق ومنع الإساءة</li>
-            </ul>
-        </div>
+  <section id="device">
+    <h2>3. ما يبقى على هاتفك</h2>
+    <ul>
+      <li>تفضيلاتك: المظهر واللغة والصوت والتذكيرات وطريقة التوجيه في القيادة.</li>
+      <li>تقدمك في دروس القيادة ودروس الإشارات واختبارها وتحدي الأولويات.</li>
+      <li>نسخة من تقدمك في الامتحانات، والامتحانات التي تحفظها للاستعمال دون إنترنت. وهذه مشفّرة.</li>
+    </ul>
+    <p>لا يدخل شيء من ذلك في النسخ الاحتياطي السحابي لهاتفك. ويُمحى حين تمسح بيانات التطبيق أو تلغي تثبيته.</p>
+  </section>
+
+  <section id="never">
+    <h2>4. ما لا نجمعه</h2>
+    <ul>
+      <li>موقعك الجغرافي الدقيق. تختار مدينتك من قائمة، ولا يطلب التطبيق إذن الموقع.</li>
+      <li>الكاميرا والميكروفون وجهات الاتصال والرسائل والمكالمات وصور هاتفك.</li>
+      <li>بيانات الدفع. لا يبيع التطبيق شيئًا.</li>
+      <li>رقم بطاقتك الوطنية أو رخصتك أو أي وثيقة رسمية. لا ترسلها إلينا.</li>
+    </ul>
+  </section>
+
+  <section id="visible">
+    <h2>5. ما يراه المتعلمون الآخرون</h2>
+    <ul>
+      <li><strong>لوحات المتصدرين والملف الشخصي:</strong> اسمك وصورتك الرمزية ومدينتك ومستواك وترتيبك، وإحصاءاتك ما لم تُخفِها.</li>
+      <li><strong>التحديات:</strong> اسمك وأداؤك لخصمك.</li>
+      <li><strong>الامتحان الجماعي:</strong> اسمك ومدينتك ونتيجتك لبقية المشاركين.</li>
+      <li><strong>موعد الامتحان:</strong> إن حددته رآك متعلمو مدينتك الذين لهم الموعد نفسه.</li>
+      <li><strong>النتائج التي تشاركها بنفسك:</strong> اسمك ومدينتك ونتيجتك والأسئلة التي اخترتها.</li>
+    </ul>
+    <p>خيار «إخفاء الملف الشخصي» في ملفك يخفي إحصاءاتك، ويبقى اسمك ومدينتك ومستواك وترتيبك ظاهرة. ولا يرى أحد من المستخدمين بريدك الإلكتروني. وإن لم ترد أن يعرفك الناس فاختر اسمًا لا يدل عليك.</p>
+  </section>
+
+  <section id="use">
+    <h2>6. لماذا تُستعمل المعلومات</h2>
+    <p>العمود الثاني هو الأساس القانوني إن كنت في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا. وفي غيرها نعالج المعلومات كما يسمح قانون بلدك، ونطلب موافقتك حيث يشترطها.</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>الغرض</th><th>الأساس</th></tr>
+        <tr><td><strong>الحساب والتقدم والامتحان الجماعي والتحديات والمدرب الذكي والرد عليك</strong></td><td>تنفيذ اتفاقنا معك.</td></tr>
+        <tr><td><strong>عرض الإعلانات وقياسها لإبقاء التطبيق مجانيًا</strong></td><td>موافقتك.</td></tr>
+        <tr><td><strong>معرفة كيف يُستعمل التطبيق لتحسينه</strong></td><td>مصلحتنا المشروعة، وموافقتك حيث يلزم أخذها.</td></tr>
+        <tr><td><strong>إيجاد الأعطال وإصلاحها، ومنع الغش وإساءة الاستعمال</strong></td><td>مصلحتنا المشروعة.</td></tr>
+        <tr><td><strong>الإشعارات</strong></td><td>موافقتك، وتسحبها من الإعدادات.</td></tr>
+        <tr><td><strong>الرد على الطلبات القانونية</strong></td><td>التزام قانوني.</td></tr>
+      </table>
     </div>
+    <p>لا نبيع معلوماتك الشخصية ولا نؤجرها، ولا نتخذ قرارات آلية لها أثر قانوني عليك.</p>
+  </section>
 
-    <!-- 3. الخدمات الخارجية -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">3</div>
-            <div class="section-title">الخدمات الخارجية والشركاء</div>
-        </div>
-        <div class="card">
-            <p>نستخدم خدمات خارجية موثوقة لتشغيل التطبيق. كل خدمة تخضع لسياسة خصوصية خاصة بها:</p>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Supabase</span>
-                    <span class="service-type">الخادم وقاعدة البيانات</span>
-                </div>
-                <p class="service-desc">نخزن بيانات حسابك وتقدمك في قاعدة بيانات PostgreSQL محمية. جميع الاتصالات مشفرة عبر HTTPS.</p>
-                <a class="service-link" href="https://supabase.com/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Firebase Analytics</span>
-                    <span class="service-type">تحليلات الاستخدام</span>
-                </div>
-                <p class="service-desc">تجمع Google تلقائياً بيانات مجهولة الهوية: طراز الجهاز، إصدار النظام، مدة الجلسات. لا نجمع أحداثاً مخصصة.</p>
-                <a class="service-link" href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Firebase Cloud Messaging</span>
-                    <span class="service-type">الإشعارات</span>
-                </div>
-                <p class="service-desc">نستخدم FCM لإرسال إشعارات تذكيرية بالامتحانات والمراجعة. يمكنك تعطيلها من إعدادات التطبيق أو إعدادات جهازك.</p>
-                <a class="service-link" href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Google AdMob</span>
-                    <span class="service-type">عرض الإعلانات</span>
-                </div>
-                <p class="service-desc">نعرض إعلانات عبر AdMob لتمويل الخدمة المجانية. قد تجمع Google بيانات الجهاز ومعرّف الإعلانات لتخصيص الإعلانات. يمكنك التحكم في تفضيلات الإعلانات من إعدادات التطبيق.</p>
-                <a class="service-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Google UMP</span>
-                    <span class="service-type">إدارة الموافقة (GDPR)</span>
-                </div>
-                <p class="service-desc">نستخدم منصة رسائل المستخدم من Google لجمع موافقتك على الإعلانات المخصصة وفقاً للائحة حماية البيانات الأوروبية (GDPR).</p>
-                <a class="service-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">تسجيل الدخول بحساب Google</span>
-                    <span class="service-type">المصادقة</span>
-                </div>
-                <p class="service-desc">عند تسجيل الدخول بحساب Google، نحصل على: بريدك الإلكتروني، اسمك، وصورة ملفك الشخصي. لا نصل إلى جهات اتصالك أو بياناتك الأخرى في Google.</p>
-                <a class="service-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Google Gemini API</span>
-                    <span class="service-type">المدرب الذكي (AI)</span>
-                </div>
-                <p class="service-desc">تُعالج استفسارات المدرب الذكي عبر واجهة Google Gemini AI من خلال خادمنا الوسيط. لا نرسل بيانات شخصية مع الاستفسارات.</p>
-                <a class="service-link" href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">شروط الاستخدام</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-head">
-                    <span class="service-name">Google Play</span>
-                    <span class="service-type">التقييمات والمراجعات</span>
-                </div>
-                <p class="service-desc">نستخدم واجهة Google Play In-App Review لطلب تقييمك. التقييم يُعالج بالكامل بواسطة Google.</p>
-                <a class="service-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>
-            </div>
-        </div>
+  <section id="recipients">
+    <h2>7. من يتلقى المعلومات</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>المتلقي</th><th>الغرض</th><th>سياسته</th></tr>
+        <tr><td><strong>Supabase</strong></td><td>قاعدة البيانات، والدخول، والخادم الوسيط للمدرب الذكي.</td><td><a href="https://supabase.com/privacy" rel="noopener">سياسة Supabase</a></td></tr>
+        <tr><td><strong>Google Firebase</strong></td><td>الإحصاءات، وتقارير الأعطال، والإشعارات، والإعدادات، وتخزين الصور.</td><td><a href="https://firebase.google.com/support/privacy" rel="noopener">الخصوصية في Firebase</a></td></tr>
+        <tr><td><strong>Google AdMob</strong> ومنصة رسائل المستخدم</td><td>الإعلانات وقياسها ونموذج الموافقة.</td><td><a href="https://policies.google.com/privacy" rel="noopener">سياسة Google</a></td></tr>
+        <tr><td><strong>الدخول بحساب Google</strong></td><td>التحقق من هويتك إن اخترته.</td><td><a href="https://policies.google.com/privacy" rel="noopener">سياسة Google</a></td></tr>
+        <tr><td><strong>Google Gemini API</strong></td><td>إجابات المدرب الذكي.</td><td><a href="https://ai.google.dev/gemini-api/terms" rel="noopener">شروط Gemini API</a></td></tr>
+        <tr><td><strong>Google Play</strong></td><td>التوزيع والتحديث والتقييم.</td><td><a href="https://policies.google.com/privacy" rel="noopener">سياسة Google</a></td></tr>
+        <tr><td><strong>Cloudinary</strong></td><td>الأصوات ومقاطع الفيديو وبعض الصور.</td><td><a href="https://cloudinary.com/privacy" rel="noopener">سياسة Cloudinary</a></td></tr>
+        <tr><td><strong>GitHub Pages</strong></td><td>يستضيف هذا الموقع، ويرى عنوان IP لمن يفتحه.</td><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">بيان GitHub</a></td></tr>
+      </table>
     </div>
+    <p>وتشرح Google أيضًا <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">كيف تستعمل المعلومات من التطبيقات التي تعتمد على خدماتها</a>. وقد نكشف معلومات إذا ألزمنا القانون، أو لحماية حقوق الناس وسلامتهم، أو إذا انتقل التطبيق إلى مالك آخر، وعندها تبقى هذه السياسة سارية.</p>
+  </section>
 
-    <!-- 4. الإعلانات -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">4</div>
-            <div class="section-title">الإعلانات وتخصيصها</div>
-        </div>
-        <div class="card">
-            <p>يعرض التطبيق إعلانات عبر Google AdMob لتمويل الخدمة المجانية. أنواع الإعلانات المعروضة:</p>
-            <ul class="bullet-list">
-                <li>إعلانات بانر (أسفل بعض الشاشات)</li>
-                <li>إعلانات بينية (بين الامتحانات)</li>
-                <li>إعلانات مكافآت (اختيارية للحصول على مزايا إضافية)</li>
-                <li>إعلانات أصلية (مدمجة في المحتوى)</li>
-                <li>إعلانات فتح التطبيق (عند العودة للتطبيق)</li>
-            </ul>
-            <p>للمستخدمين في المنطقة الاقتصادية الأوروبية والمملكة المتحدة: نعرض نموذج موافقة GDPR قبل تحميل أي إعلانات. يمكنك تغيير تفضيلاتك في أي وقت من الإعدادات > إعدادات موافقة الإعلانات.</p>
-            <p>يمكنك إعادة تعيين معرّف الإعلانات أو إلغاء تخصيص الإعلانات من إعدادات جهازك: الإعدادات > الخصوصية > الإعلانات.</p>
-        </div>
+  <section id="ads">
+    <h2>8. الإعلانات والموافقة</h2>
+    <ul>
+      <li>تأتي الإعلانات من Google AdMob: شريط في أسفل بعض الصفحات، وبطاقة داخل بعض القوائم، وإعلان بملء الصفحة عند نقاط التوقف مثل نهاية الامتحان، وإعلان عند العودة إلى التطبيق مرة كل 4 ساعات على الأكثر، وإعلان اختياري تشاهده لتفتح مزيّة. وكل إعلان معلَّم بأنه إعلان.</li>
+      <li>ابتداءً من الإصدار 2.0 لا يظهر إعلان وأنت تجيب عن أسئلة الامتحان ولا وأنت تقود.</li>
+      <li>حيث يشترط القانون موافقتك، كالمنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، يعرض التطبيق نموذج الموافقة قبل تحميل أي إعلان. ويظهر هناك في الإعدادات بند <strong>«إعدادات موافقة الإعلانات»</strong> لتغيّر جوابك متى شئت. ولا يظهر البند حيث لا ينطبق.</li>
+      <li>وأينما كنت تستطيع أن تحذف معرّف الإعلانات أو تغيّره أو توقف تخصيص الإعلانات من إعدادات Google في هاتفك. <a href="https://support.google.com/My-Ad-Center-Help/answer/12155451" rel="noopener">كيف تتحكم في الإعلانات التي تراها</a>.</li>
+    </ul>
+  </section>
+
+  <section id="coach">
+    <h2>9. المدرب الذكي</h2>
+    <p>تمر رسالتك بخادمنا الوسيط ثم إلى Google Gemini الذي يكتب الجواب، وتعالجها Google وفق <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">شروط Gemini API</a>. لا نضيف إليها اسمك ولا بريدك، ولا نحفظ المحادثة بعد انتهاء الجلسة. فلا تكتب فيها ما لا تريد أن يخرج من هاتفك: كلمات المرور، أو أرقام البطاقات والوثائق، أو معلومات عن غيرك.</p>
+  </section>
+
+  <section id="retention">
+    <h2>10. مدة الحفظ</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>المعلومات</th><th>المدة</th></tr>
+        <tr><td><strong>الحساب والتقدم</strong></td><td>حتى تحذف حسابك، فيُحذفان في الحال.</td></tr>
+        <tr><td><strong>النتائج التي شاركتها</strong></td><td>حتى تحذف حسابك أو تطلب حذفها.</td></tr>
+        <tr><td><strong>بيانات التحديات</strong></td><td>مؤقتة، وما بقي منها يُحذف مع الحساب.</td></tr>
+        <tr><td><strong>محادثات المدرب الذكي</strong></td><td>لا نحفظها بعد انتهاء الجلسة.</td></tr>
+        <tr><td><strong>الإحصاءات</strong></td><td>14 شهرًا على الأكثر لما يرتبط بتثبيت أو بمعرّف إعلانات. وقد تبقى المجاميع التي لا تحمل معرّفًا مدة أطول.</td></tr>
+        <tr><td><strong>تقارير الأعطال</strong></td><td>90 يومًا لدى Google، ثم تُحذف.</td></tr>
+        <tr><td><strong>بيانات الإعلانات</strong></td><td>وفق مدد Google. <a href="https://policies.google.com/technologies/retention" rel="noopener">كيف تحتفظ Google بالبيانات</a>.</td></tr>
+        <tr><td><strong>ما على هاتفك</strong></td><td>حتى تمسح بيانات التطبيق أو تلغي تثبيته.</td></tr>
+        <tr><td><strong>رسائلك إلينا</strong></td><td>ما دامت لازمة للرد والمتابعة، أو حتى تطلب حذفها.</td></tr>
+      </table>
     </div>
+  </section>
 
-    <!-- 5. تخزين البيانات وأمانها -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">5</div>
-            <div class="section-title">تخزين البيانات وأمانها</div>
-        </div>
-        <div class="card">
-            <div class="sub-header">التخزين السحابي</div>
-            <p>بيانات حسابك وتقدمك مخزنة في خوادم Supabase المؤمنة. جميع الاتصالات مشفرة عبر بروتوكول HTTPS/TLS. لا يُسمح بأي اتصال غير مشفر (HTTP) في التطبيق.</p>
+  <section id="deletion">
+    <h2>11. حذف بياناتك</h2>
+    <p>احذف حسابك من داخل التطبيق: صورتك في أعلى الرئيسية، ثم «ملفي الشخصي»، ثم «حذف الحساب نهائيًا». وإن تعذّر عليك الدخول أو لم يعد التطبيق عندك فاطلب الحذف بالبريد. الخطوات وما يُحذف وما يبقى مفصّلة في <a href="data-deletion.html">صفحة حذف البيانات</a>.</p>
+  </section>
 
-            <div class="sub-header">التخزين المحلي</div>
-            <p>نخزن محلياً على جهازك: تفضيلاتك (المظهر، الصوت، الشاشة المفضلة)، تقدمك في الامتحانات، والامتحانات المحفوظة للاستخدام بدون إنترنت. الامتحانات المحفوظة مشفرة بتشفير AES-256-GCM.</p>
+  <section id="rights">
+    <h2>12. حقوقك</h2>
+    <p>أينما كنت لك أن تسألنا عمّا نحفظه عنك، وأن تطلب نسخة منه أو تصحيحه أو حذفه. نجيب خلال 30 يومًا، ولا نعاملك معاملة مختلفة لأنك طلبت.</p>
+    <h3>المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا</h3>
+    <p>لك حق الاطلاع على بياناتك وتصحيحها وحذفها وتقييد معالجتها والحصول على نسخة منها، والاعتراض على ما يقوم على مصلحتنا المشروعة، وسحب موافقتك في أي وقت دون أثر على ما سبق. ولك أن تشتكي إلى سلطة حماية البيانات: <a href="https://www.edpb.europa.eu/about-edpb/our-members_en" rel="noopener">سلطات المنطقة الأوروبية</a>، أو <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ICO في المملكة المتحدة</a>، أو <a href="https://www.edoeb.admin.ch/" rel="noopener">FDPIC في سويسرا</a>.</p>
+    <h3>الولايات المتحدة</h3>
+    <p>قد يكون لك، بحسب ولايتك، حق معرفة معلوماتك الشخصية والاطلاع عليها وتصحيحها وحذفها وأخذ نسخة منها، ورفض «بيعها» أو «مشاركتها» والإعلان الموجّه. نحن لا نبيع شيئًا بالمال، لكن استعمال Google لمعرّف الإعلانات في الإعلانات المخصصة قد يُعدّ «بيعًا» أو «مشاركة» في قوانين بعض الولايات. ترفضه من «إعدادات موافقة الإعلانات» حيث تظهر، أو بحذف معرّف الإعلانات من إعدادات هاتفك. وإن رفضنا طلبًا فلك أن تطلب مراجعة القرار بالرد على جوابنا.</p>
+    <h3>بقية البلدان</h3>
+    <p>لك الحقوق التي يمنحها قانون بلدك، كالاطلاع والتصحيح والحذف والاعتراض وسحب الموافقة. اكتب إلينا بأي لغة من لغات التطبيق.</p>
+  </section>
 
-            <div class="sub-header">التدابير الأمنية</div>
-            <ul class="bullet-list">
-                <li>تشفير جميع البيانات أثناء النقل (HTTPS/TLS)</li>
-                <li>تشفير AES-256-GCM للامتحانات المحفوظة محلياً</li>
-                <li>مفاتيح API محمية ولا تُضمّن في الكود المصدري</li>
-                <li>الوصول للبيانات يتم عبر مفاتيح مصادقة آمنة (Row Level Security)</li>
-                <li>كلمات المرور مشفرة بخوارزمية bcrypt على الخادم</li>
-            </ul>
-        </div>
+  <section id="transfers">
+    <h2>13. النقل بين البلدان</h2>
+    <p>قد يعالج مقدمو الخدمات المذكورون المعلومات في بلدان غير بلدك، ومنها الولايات المتحدة. وحين تخرج البيانات من المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا يعتمدون على ضمانات معترف بها كقرارات الملاءمة والبنود التعاقدية القياسية. <a href="https://policies.google.com/privacy/frameworks" rel="noopener">أُطر Google لنقل البيانات</a>.</p>
+  </section>
+
+  <section id="security">
+    <h2>14. الأمان</h2>
+    <ul>
+      <li>لا يفتح التطبيق إلا اتصالات مشفّرة (HTTPS)، ويرفض غيرها.</li>
+      <li>كلمات المرور محفوظة مشفّرة، والامتحانات المحفوظة على الهاتف مشفّرة أيضًا.</li>
+      <li>المفاتيح السرية للخدمات على خوادمنا وليست داخل التطبيق.</li>
+    </ul>
+    <p>ولا يوجد نظام آمن تمامًا. فإن وجدت ثغرة فاكتب إلينا.</p>
+  </section>
+
+  <section id="permissions">
+    <h2>15. الأذونات</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>الإذن</th><th>لماذا</th></tr>
+        <tr><td><strong>الإنترنت وحالة الشبكة</strong></td><td>للاتصال بالخوادم وتنزيل الصور والأصوات والإعلانات، ولمعرفة انقطاع الاتصال.</td></tr>
+        <tr><td><strong>الإشعارات</strong></td><td>للتذكير بالمراجعة وبالامتحان الجماعي. يُطلب منك أولًا على أندرويد 13 وما بعده، ولك أن ترفض.</td></tr>
+        <tr><td><strong>التشغيل عند بدء الهاتف</strong></td><td>لإعادة جدولة التذكيرات بعد إعادة تشغيله.</td></tr>
+        <tr><td><strong>معرّف الإعلانات وقياسها</strong></td><td>تستعمله مكتبات Google للإعلانات والإحصاءات.</td></tr>
+        <tr><td><strong>الحفظ في الصور</strong></td><td>على أندرويد 9 وما قبله فقط، لحفظ شهادتك حين تطلب ذلك.</td></tr>
+        <tr><td><strong>أذونات تضيفها مكتبات Google</strong></td><td>إبقاء الهاتف مستيقظًا لحظة وصول إشعار، والتحقق بالبصمة داخل نافذة الدخول بحساب Google دون أن نرى البصمة، ومعرفة صفحة المتجر التي ثُبّت منها التطبيق.</td></tr>
+      </table>
     </div>
+  </section>
 
-    <!-- 6. مشاركة البيانات -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">6</div>
-            <div class="section-title">مشاركة البيانات</div>
-        </div>
-        <div class="card">
-            <p>قد تكون بعض بياناتك مرئية للمستخدمين الآخرين في الحالات التالية:</p>
-            <ul class="bullet-list">
-                <li><strong>لوحات المتصدرين:</strong> اسمك ومدينتك ونتيجتك</li>
-                <li><strong>التحديات 1 ضد 1:</strong> اسمك وأداؤك للخصم</li>
-                <li><strong>الامتحان الجماعي:</strong> اسمك ومدينتك ونتيجتك للمشاركين الآخرين</li>
-                <li><strong>مشاركة النتائج:</strong> عند مشاركة نتيجة امتحانك طوعياً</li>
-            </ul>
-            <p>يمكنك تفعيل خيار <strong>"الملف الشخصي خاص"</strong> من إعدادات ملفك الشخصي لإخفاء بياناتك من لوحات المتصدرين.</p>
-            <p><strong>لا نبيع أو نؤجر أو نتاجر ببياناتك الشخصية لأي طرف ثالث.</strong> نشارك البيانات فقط مع مزودي الخدمات المذكورين أعلاه (القسم 3) لتشغيل التطبيق.</p>
-        </div>
+  <section id="notices">
+    <h2>16. الإشعارات</h2>
+    <p>تذكير يومي بالمراجعة الساعة السابعة مساءً، وتنبيه قبل عشر دقائق من الامتحان الجماعي، وأخبار عامة عن الجديد. توقفها كلها أو بعضها من إعدادات التطبيق أو من إعدادات هاتفك.</p>
+  </section>
+
+  <section id="children">
+    <h2>17. الأطفال</h2>
+    <p>التطبيق لمن بلغ 13 عامًا أو السن الأعلى التي يحددها بلدك للموافقة على معالجة البيانات. ولا نجمع عمدًا بيانات ممن هم دونها. فإن علمت أن طفلًا أعطانا بياناته فاكتب إلينا لنحذفها.</p>
+  </section>
+
+  <section id="changes">
+    <h2>18. تغيير هذه السياسة</h2>
+    <p>قد نحدّث هذه السياسة كلما تغيّر التطبيق. يبيّن التاريخ في أعلى الصفحة النسخة السارية، وفي التطبيق نسخة مختصرة منها في الإعدادات. ونعلن التغييرات المهمة هنا، وفي التطبيق متى أمكن، قبل أن تسري.</p>
+  </section>
+
+  <section id="contact">
+    <h2>19. التواصل</h2>
+    <div class="contact">
+      <div class="item"><b>المطوّر والمسؤول عن البيانات</b>CONPLY · ARTSAHIR</div>
+      <div class="item"><b>البريد</b><a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a></div>
+      <div class="item"><b>التطبيق</b>SIYA9APRO (Google Play)</div>
     </div>
+  </section>
+</main>
 
-    <!-- 7. حقوقك -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">7</div>
-            <div class="section-title">حقوقك</div>
-        </div>
-        <div class="card">
-            <p>لديك الحقوق التالية فيما يتعلق ببياناتك الشخصية:</p>
-            <div class="right-item">
-                <div class="right-title">&#9989; حذف الحساب</div>
-                <div class="right-desc">يمكنك حذف حسابك بالكامل من الملف الشخصي > حذف الحساب. سيتم حذف جميع بياناتك نهائياً من خوادمنا فوراً.</div>
-            </div>
-            <div class="right-item">
-                <div class="right-title">&#9989; تسجيل الخروج</div>
-                <div class="right-desc">يمكنك تسجيل الخروج في أي وقت. ستُحذف بياناتك المخزنة محلياً عند تسجيل الخروج.</div>
-            </div>
-            <div class="right-item">
-                <div class="right-title">&#9989; التحكم في الإشعارات</div>
-                <div class="right-desc">يمكنك تعطيل جميع الإشعارات من إعدادات التطبيق أو من إعدادات إشعارات جهازك.</div>
-            </div>
-            <div class="right-item">
-                <div class="right-title">&#9989; التحكم في الإعلانات</div>
-                <div class="right-desc">يمكنك إدارة تفضيلات الإعلانات المخصصة من الإعدادات > إعدادات موافقة الإعلانات.</div>
-            </div>
-            <div class="right-item">
-                <div class="right-title">&#9989; خصوصية الملف الشخصي</div>
-                <div class="right-desc">يمكنك جعل ملفك الشخصي خاصاً لإخفاء بياناتك من لوحات المتصدرين والميزات الاجتماعية.</div>
-            </div>
-            <div class="right-item">
-                <div class="right-title">&#9989; طلب بياناتك</div>
-                <div class="right-desc">يمكنك التواصل معنا عبر البريد الإلكتروني لطلب نسخة من بياناتك الشخصية المخزنة لدينا.</div>
-            </div>
-            <div class="right-item">
-                <div class="right-title">&#9989; تصحيح البيانات</div>
-                <div class="right-desc">يمكنك تعديل بيانات ملفك الشخصي (الاسم، المدينة، الصورة) في أي وقت من صفحة الملف الشخصي.</div>
-            </div>
-        </div>
-    </div>
+<footer>
+  <div class="wrap">
+    <span><bdi dir="ltr">© 2026 CONPLY · ARTSAHIR · SIYA9APRO</bdi>. جميع الحقوق محفوظة.</span>
+    <span>للتواصل: <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a> · <a href="index.html">كل الوثائق القانونية</a></span>
+  </div>
+</footer>
 
-    <!-- 8. الإشعارات -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">8</div>
-            <div class="section-title">الإشعارات</div>
-        </div>
-        <div class="card">
-            <p>قد نرسل إليك الأنواع التالية من الإشعارات (بعد موافقتك على إذن الإشعارات):</p>
-            <ul class="bullet-list">
-                <li><strong>تذكير يومي بالمراجعة:</strong> الساعة 7 مساءً يومياً (قابل للتعطيل من الإعدادات)</li>
-                <li><strong>تنبيه الامتحان الجماعي:</strong> 10 دقائق قبل بدء الامتحان</li>
-                <li><strong>إشعارات عامة:</strong> تحديثات وميزات جديدة (عبر Firebase Cloud Messaging)</li>
-            </ul>
-            <p>يمكنك تعطيل أي نوع من الإشعارات من إعدادات التطبيق أو من إعدادات الإشعارات في جهازك.</p>
-        </div>
-    </div>
-
-    <!-- 9. خصوصية الأطفال -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">9</div>
-            <div class="section-title">خصوصية الأطفال</div>
-        </div>
-        <div class="card">
-            <p>هذا التطبيق مُصمم للمستخدمين الذين تبلغ أعمارهم <strong>13 عاماً فأكثر</strong>. لا نجمع عمداً بيانات شخصية من أطفال دون سن 13 عاماً وفقاً لقانون حماية خصوصية الأطفال على الإنترنت (COPPA).</p>
-            <p>إذا علمت أن طفلاً دون 13 عاماً قد قدم لنا بيانات شخصية، يرجى التواصل معنا فوراً على <a href="mailto:artsahirsupport@gmail.com" style="color:var(--blue)">artsahirsupport@gmail.com</a> وسنحذف تلك البيانات فوراً.</p>
-        </div>
-    </div>
-
-    <!-- 10. الأذونات -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">10</div>
-            <div class="section-title">الأذونات المطلوبة</div>
-        </div>
-        <div class="card">
-            <div class="perm-item">
-                <div class="perm-dot"></div>
-                <div><div class="perm-name">الإنترنت (INTERNET)</div><div class="perm-desc">للاتصال بالخوادم وتحميل المحتوى التعليمي والإعلانات</div></div>
-            </div>
-            <div class="perm-item">
-                <div class="perm-dot"></div>
-                <div><div class="perm-name">حالة الشبكة (ACCESS_NETWORK_STATE)</div><div class="perm-desc">للتحقق من توفر الاتصال بالإنترنت وعرض رسالة عدم الاتصال</div></div>
-            </div>
-            <div class="perm-item">
-                <div class="perm-dot"></div>
-                <div><div class="perm-name">الإشعارات (POST_NOTIFICATIONS)</div><div class="perm-desc">لإرسال التذكيرات والتنبيهات — يُطلب إذنك أولاً (Android 13+)</div></div>
-            </div>
-            <div class="perm-item">
-                <div class="perm-dot"></div>
-                <div><div class="perm-name">استقبال الإقلاع (RECEIVE_BOOT_COMPLETED)</div><div class="perm-desc">لإعادة جدولة التذكيرات المحلية بعد إعادة تشغيل الجهاز</div></div>
-            </div>
-            <p style="margin-top:12px"><strong>لا يطلب التطبيق أي أذونات حساسة</strong> مثل: الكاميرا، الميكروفون، الموقع الجغرافي الدقيق، جهات الاتصال، أو الوصول للتخزين الخارجي.</p>
-        </div>
-    </div>
-
-    <!-- 11. الاحتفاظ بالبيانات -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">11</div>
-            <div class="section-title">الاحتفاظ بالبيانات وحذفها</div>
-        </div>
-        <div class="card">
-            <ul class="bullet-list">
-                <li><strong>بيانات الحساب:</strong> تُحذف فوراً ونهائياً عند حذف الحساب</li>
-                <li><strong>بيانات التقدم:</strong> تُحذف مع حذف الحساب (cascade delete)</li>
-                <li><strong>بيانات التحديات:</strong> تُحذف تلقائياً بعد انتهاء جلسة اللعب</li>
-                <li><strong>ذاكرة التخزين المؤقت:</strong> تُحذف تلقائياً عند امتلائها (حد أقصى 250 ميجابايت)</li>
-                <li><strong>بيانات التحليلات:</strong> تخضع لسياسة احتفاظ Google Firebase (عادةً 14 شهراً)</li>
-                <li><strong>البيانات المحلية:</strong> تُحذف عند إلغاء تثبيت التطبيق أو مسح بيانات التطبيق</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- 12. تحديثات السياسة -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">12</div>
-            <div class="section-title">تحديثات سياسة الخصوصية</div>
-        </div>
-        <div class="card">
-            <p>قد نحدّث سياسة الخصوصية هذه من وقت لآخر. سنُعلمك بأي تغييرات جوهرية عبر إشعار داخل التطبيق أو عبر البريد الإلكتروني المسجل. يُعتبر استمرارك في استخدام التطبيق بعد التحديث موافقة على السياسة المحدثة.</p>
-            <p>ننصحك بمراجعة هذه الصفحة بشكل دوري للاطلاع على أي تحديثات.</p>
-        </div>
-    </div>
-
-    <!-- 13. الامتثال القانوني -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">13</div>
-            <div class="section-title">الامتثال القانوني</div>
-        </div>
-        <div class="card">
-            <p>نلتزم بالقوانين واللوائح المعمول بها لحماية البيانات، بما في ذلك:</p>
-            <ul class="bullet-list">
-                <li><strong>GDPR</strong> — اللائحة العامة لحماية البيانات (الاتحاد الأوروبي)</li>
-                <li><strong>CCPA</strong> — قانون حماية خصوصية المستهلك في كاليفورنيا</li>
-                <li><strong>COPPA</strong> — قانون حماية خصوصية الأطفال على الإنترنت</li>
-                <li><strong>سياسات Google Play</strong> — سياسات بيانات المستخدم والإفصاح</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- 14. تواصل معنا -->
-    <div class="section">
-        <div class="section-header">
-            <div class="section-num">14</div>
-            <div class="section-title">تواصل معنا</div>
-        </div>
-        <div class="card">
-            <p>إذا كانت لديك أي أسئلة أو استفسارات حول سياسة الخصوصية هذه أو ممارسات البيانات لدينا، يُرجى التواصل معنا:</p>
-            <div class="contact-box">
-                <div class="contact-row">
-                    <span class="icon">&#128104;&#8205;&#128187;</span>
-                    <strong>المطور: ArtSahir</strong>
-                </div>
-                <div class="contact-row">
-                    <span class="icon">&#9993;</span>
-                    <a href="mailto:artsahirsupport@gmail.com">artsahirsupport@gmail.com</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-        <p>&copy; 2026 <strong>ArtSahir</strong>. جميع الحقوق محفوظة.</p>
-        <p style="margin-top:8px">
-            <a href="privacy.html">سياسة الخصوصية</a> &nbsp;&bull;&nbsp;
-            <a href="terms.html">شروط الاستخدام</a>
-        </p>
-    </div>
-
-</div>
 </body>
 </html>

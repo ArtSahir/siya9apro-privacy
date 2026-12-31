@@ -1,6 +1,6 @@
 # SIYA9APRO: legal pages, design register and app map
 
-**© 2026 CONPLY · ARTSAHIR. All rights reserved.** See [LICENSE](LICENSE): no licence is granted to any content of this repository.
+**© 2026 CONPLY. All rights reserved.** See [LICENSE](LICENSE): no licence is granted to any content of this repository.
 
 The pages are published at **https://artsahir.github.io/siya9apro-privacy/** in Arabic and English:
 

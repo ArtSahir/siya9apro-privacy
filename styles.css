@@ -139,7 +139,7 @@ td strong { color: var(--navy-2); }
 }
 .button:hover { color: #fff; filter: brightness(1.06); }
 
-.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(244px, 1fr)); gap: 14px; }
 .contact .item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; overflow-wrap: anywhere; }
 .contact .item b { display: block; color: var(--blue-2); font-size: 13px; }
 
